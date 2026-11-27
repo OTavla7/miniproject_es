@@ -1,0 +1,172 @@
+% \documentclass[11pt]{article}
+% \usepackage[utf8]{inputenc}
+% \usepackage{tikz}
+% \usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+% \usepackage{geometry}
+% \geometry{a4paper, margin=1in}
+% \usepackage{enumitem}
+
+% \title{System Architecture: Voice-Activated Timer}
+% \date{}
+
+% \begin{document}
+% \maketitle
+
+% \section*{1. System Pipeline}
+% \begin{center}
+% \begin{tikzpicture}[
+%     auto,
+%     block/.style = {rectangle, draw, thick, fill=blue!5, text width=12em, text centered, rounded corners, minimum height=3em},
+%     line/.style = {draw, thick, -{Latex[length=2.5mm]}}
+% ]
+%     % Nodes
+%     \node [block] (mic) {MP34DT05-A Microphone\\(1-bit PDM Stream)};
+%     \node [block, below=0.8cm of mic] (dfsdm) {Hardware: DFSDM \\ \textit{*Note: SPI decimation also possible}};
+%     \node [block, below=0.8cm of dfsdm] (dma) {Hardware: DMA Controller};
+%     \node [block, below=0.8cm of dma] (ram) {RAM Buffer\\(16-bit PCM Audio)};
+%     \node [block, below=0.8cm of ram] (dsp) {Software: CMSIS-DSP\\(FFT / MFCC Extraction)};
+%     \node [block, below=0.8cm of dsp] (ml) {Software: Edge Impulse ML\\ \textit{*Note: PyTorch/STM32Cube.AI possible}};
+%     \node [block, below=0.8cm of ml] (timer) {Timer State Machine\\(Triggered Logic)};
+
+%     % Edges
+%     \path [line] (mic) -- node {PC2/PC3} (dfsdm);
+%     \path [line] (dfsdm) -- (dma);
+%     \path [line] (dma) -- (ram);
+%     \path [line] (ram) -- (dsp);
+%     \path [line] (dsp) -- (ml);
+%     \path [line] (ml) -- node {Probability Array} (timer);
+% \end{tikzpicture}
+% \end{center}
+
+% \section*{2. Audio Parameters}
+% \begin{itemize}[label={--}]
+%     \item \textbf{Sample Rate:} 16 kHz (Standard for human speech extraction).
+%     \item \textbf{Bit Depth:} 16-bit integer.
+%     \item \textbf{Frame Size:} 512 samples (Yields an exact 32\,ms processing window at 16\,kHz, ideal for capturing individual phonemes).
+% \end{itemize}
+
+% \section*{3. Software Stack}
+% \begin{itemize}[label={--}]
+%     \item \textbf{Hardware Abstraction:} STM32CubeMX generating C/C++ HAL initialization code.
+%     \item \textbf{Digital Signal Processing:} ARM CMSIS-DSP library (hardware-accelerated \texttt{arm\_rfft\_fast\_f32} for frequency domain analysis).
+%     \item \textbf{Machine Learning Engine:} Edge Impulse exported C++ inference library.
+% \end{itemize}
+
+% \end{document}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{noto-sans} % or \usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\title{\textbf{Project Proposal: Voice-Activated Timer Using Edge AI}}
+\author{System Architecture \& Implementation Plan}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Project Objective}
+The goal of this project is to develop a voice-activated timer using an STM32 microcontroller (NUCLEO-L476RG) equipped with a custom ETH PBL Shield containing MP34DT05-A MEMS microphones. The system will leverage TinyML (Machine Learning on the Edge) to perform on-device Keyword Spotting (KWS), recognizing specific commands such as ``start'', ``10'', ``30'', ``second'', and ``minute'' to configure and control a timer state machine.
+
+\section{System Architecture Pipeline}
+The system translates acoustic waves into control logic through a tightly coupled hardware and software pipeline.
+
+\begin{center}
+\begin{tikzpicture}[
+    auto,
+    block/.style = {rectangle, draw, thick, fill=blue!5, text width=12em, text centered, rounded corners, minimum height=3em},
+    line/.style = {draw, thick, -{Latex[length=2.5mm]}}
+]
+    % Nodes
+    \node [block] (mic) {MP34DT05-A Microphone\\(1-bit PDM Stream)};
+    \node [block, below=0.8cm of mic] (dfsdm) {Hardware: DFSDM \\(Digital Filter)};
+    \node [block, below=0.8cm of dfsdm] (dma) {Hardware: DMA Controller};
+    \node [block, below=0.8cm of dma] (ram) {RAM Buffer\\(16-bit PCM Audio)};
+    \node [block, below=0.8cm of ram] (dsp) {Software: CMSIS-DSP\\(MFCC Extraction)};
+    \node [block, below=0.8cm of dsp] (ml) {Software: Edge Impulse ML\\(CNN Inference)};
+    \node [block, below=0.8cm of ml] (timer) {Timer State Machine\\(Triggered Logic)};
+
+    % Edges
+    \path [line] (mic) -- node {PC2/PC3} (dfsdm);
+    \path [line] (dfsdm) -- (dma);
+    \path [line] (dma) -- (ram);
+    \path [line] (ram) -- (dsp);
+    \path [line] (dsp) -- (ml);
+    \path [line] (ml) -- node {Probability Array} (timer);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Hardware Data Acquisition: DFSDM vs. SPI}
+To capture data from the MP34DT05-A microphones, the \textbf{DFSDM (Digital Filter for Sigma-Delta Modulators)} peripheral will be used instead of a standard SPI interface. 
+\begin{itemize}[label={--}]
+    \item \textbf{SPI Approach:} Reads raw 1-bit PDM (Pulse-Density Modulation) data. Converting this high-frequency bitstream into usable audio requires heavy software-based decimation filtering, consuming significant CPU cycles and RAM.
+    \item \textbf{DFSDM Approach (Chosen):} A dedicated hardware block on the STM32L4 series that automatically filters and decimates the 1-bit PDM stream into standard 16-bit PCM (Pulse-Code Modulation) audio in silicon. It outputs clean audio directly to RAM via DMA with zero CPU overhead.
+\end{itemize}
+\break
+
+
+\section{Audio Parameters}
+To balance recognition accuracy with the strict memory constraints of the STM32, the following parameters are selected:
+\begin{itemize}[label={--}]
+    \item \textbf{Sample Rate (16 kHz):} The industry standard for speech recognition. Human vocal frequencies are concentrated below 8 kHz, making 16 kHz sufficient (via the Nyquist theorem) while saving RAM compared to 44.1 kHz.
+    \item \textbf{Bit Depth (16-bit integer):} Provides sufficient dynamic range (96 dB) for vocal capture without requiring floating-point memory bandwidth.
+    \item \textbf{Frame Size (512 samples):} At 16 kHz, 512 samples equate to a 32 ms processing window. This is the optimal time slice to capture distinct human phonemes (the building blocks of spoken words) for the Fast Fourier Transform (FFT).
+\end{itemize}
+
+\section{Software Stack}
+\begin{itemize}[label={--}]
+    \item \textbf{Hardware Abstraction:} STM32CubeMX to generate the C HAL (Hardware Abstraction Layer) initialization code for the DFSDM, DMA, and system clocks.
+    \item \textbf{Digital Signal Processing:} The ARM CMSIS-DSP library. It utilizes the STM32's hardware Floating-Point Unit (FPU) to efficiently compute the FFT and extract features.
+    \item \textbf{Machine Learning Engine:} Edge Impulse. A TinyML platform that abstracts neural network training and exports a quantized (INT8) C++ inference library optimized for ARM Cortex-M.
+\end{itemize}
+
+\section{Implementation Roadmap}
+
+\subsection{Step 1: Data Collection}
+A dataset must be created to train the ML model. Using a smartphone or PC microphone linked to the Edge Impulse studio, approximately 50 to 100 one-second audio samples will be recorded for each target class: \textit{10, 30, start, minute, second}. Crucially, two additional classes will be recorded: \textit{Noise} (background room sounds) and \textit{Unknown} (random conversational words) to prevent false positives.
+
+\subsection{Step 2: Feature Extraction (MFCC)}
+Raw audio is highly variable. The system will convert the 16 kHz audio into Mel-Frequency Cepstral Coefficients (MFCCs). This process applies an FFT to convert the time-domain audio into a frequency spectrogram, scaled to mimic human hearing. This simplifies the data into a distinct 2D mathematical ``fingerprint'' for the neural network.
+
+\subsection{Step 3: Neural Network Training (Automated)}
+Edge Impulse will automatically provision a 1D Convolutional Neural Network (CNN) suitable for Keyword Spotting (KWS). The network will be trained on the MFCC features. Once high accuracy is achieved in the cloud, the model weights will be quantized to 8-bit integers to fit within the STM32's Flash memory constraints.
+
+\subsection{Step 4: C++ Deployment \& Integration (The ``Glue'' Code)}
+The ML model and DSP pipeline will be exported as a self-contained C++ library and included in the STM32CubeIDE project. The manual integration steps are:
+\begin{enumerate}
+    \item Configure the STM32 HAL to route the microphone data through the DFSDM.
+    \item Setup a circular DMA buffer to continuously collect incoming audio frames.
+    \item In the main `while(1)` loop, check if a new 1-second buffer of audio is ready.
+    \item Pass the audio buffer pointer to the generated \texttt{run\_classifier()} function.
+    \item Read the output probability array. If the confidence score for a word (e.g., ``start'') exceeds a tuned threshold (e.g., 85\%), trigger the corresponding state in the timer logic.
+\end{enumerate}
+
+\section{Conclusion}
+By utilizing the hardware DFSDM for zero-overhead audio acquisition and Edge Impulse for automated ML model generation, this architecture drastically reduces the embedded software complexity. The remaining workload correctly shifts to dataset curation and high-level application state machine logic, ensuring a robust and achievable voice-activated timer.
+
+\end{document}

@@ -1,0 +1,35 @@
+build
+Debug/
+Release/
+
+# IDE & OS files
+.settings/
+.DS_Store
+Thumbs.db
+vcpkg-configuration.json
+.vs
+.vscode
+compile_commands.json
+
+
+# CMake generated files
+Makefile
+.cache
+cmake_install.cmake
+CMakeFiles
+CMakeCache.txt
+
+# ninja
+build.ninja
+*.ninja
+.ninja_deps
+.ninja_log
+
+# executables
+*.elf
+*.bin
+*.hex
+*.map
+*.o
+*.obj
+*.d

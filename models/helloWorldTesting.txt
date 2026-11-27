@@ -1,0 +1,2640 @@
+--- Neural Network Results ---
+  helloworld: 0.09375
+  noise: 0.89844
+  unknown: 0.00781
+Starting TinyML Audio Pipeline (Edge Impulse). Hold DOWN to exit.
+Peak: 8992 | Mean (DC): -4903
+--- Neural Network Results ---
+  helloworld: 0.82422
+  noise: 0.09766
+  unknown: 0.07422
+Peak: 32768 | Mean (DC): -895
+--- Neural Network Results ---
+  helloworld: 0.36328
+  noise: 0.00781
+  unknown: 0.62891
+Peak: 1584 | Mean (DC): -588
+--- Neural Network Results ---
+  helloworld: 0.58594
+  noise: 0.14062
+  unknown: 0.27734
+Peak: 608 | Mean (DC): 105
+--- Neural Network Results ---
+  helloworld: 0.98438
+  noise: 0.01562
+  unknown: 0.00000
+Peak: 480 | Mean (DC): -54
+--- Neural Network Results ---
+  helloworld: 0.19922
+  noise: 0.63672
+  unknown: 0.16406
+Peak: 496 | Mean (DC): 68
+--- Neural Network Results ---
+  helloworld: 0.08594
+  noise: 0.87500
+  unknown: 0.03906
+Peak: 25344 | Mean (DC): 2061
+--- Neural Network Results ---
+  helloworld: 0.06250
+  noise: 0.69141
+  unknown: 0.24609
+Peak: 11408 | Mean (DC): -5386
+--- Neural Network Results ---
+  helloworld: 0.55469
+  noise: 0.42188
+  unknown: 0.02344
+Peak: 32768 | Mean (DC): -2053
+--- Neural Network Results ---
+  helloworld: 0.86328
+  noise: 0.05859
+  unknown: 0.07812
+Peak: 32768 | Mean (DC): -11673
+--- Neural Network Results ---
+  helloworld: 0.17969
+  noise: 0.81641
+  unknown: 0.00000
+Peak: 32768 | Mean (DC): -2888
+--- Neural Network Results ---
+  helloworld: 0.14453
+  noise: 0.85156
+  unknown: 0.00391
+Peak: 32768 | Mean (DC): 1270
+--- Neural Network Results ---
+  helloworld: 0.55078
+  noise: 0.22656
+  unknown: 0.22656
+Peak: 6272 | Mean (DC): 3227
+--- Neural Network Results ---
+  helloworld: 0.59375
+  noise: 0.36719
+  unknown: 0.03906
+Peak: 6640 | Mean (DC): 1075
+--- Neural Network Results ---
+  helloworld: 0.46484
+  noise: 0.50000
+  unknown: 0.03516
+Peak: 8320 | Mean (DC): 358
+--- Neural Network Results ---
+  helloworld: 0.32422
+  noise: 0.15234
+  unknown: 0.52344
+Peak: 3904 | Mean (DC): 36
+--- Neural Network Results ---
+  helloworld: 0.94141
+  noise: 0.05859
+  unknown: 0.00000
+Peak: 11808 | Mean (DC): -82
+--- Neural Network Results ---
+  helloworld: 0.33203
+  noise: 0.33203
+  unknown: 0.33203
+Peak: 1008 | Mean (DC): -133
+--- Neural Network Results ---
+  helloworld: 0.38281
+  noise: 0.61719
+  unknown: 0.00391
+Peak: 592 | Mean (DC): -30
+--- Neural Network Results ---
+  helloworld: 0.18359
+  noise: 0.72656
+  unknown: 0.08594
+Peak: 3408 | Mean (DC): -108
+--- Neural Network Results ---
+  helloworld: 0.59766
+  noise: 0.39844
+  unknown: 0.00391
+Peak: 1792 | Mean (DC): -55
+--- Neural Network Results ---
+  helloworld: 0.19531
+  noise: 0.51172
+  unknown: 0.29297
+Peak: 1808 | Mean (DC): -245
+--- Neural Network Results ---
+  helloworld: 0.57812
+  noise: 0.41016
+  unknown: 0.01172
+Peak: 864 | Mean (DC): 275
+--- Neural Network Results ---
+  helloworld: 0.52734
+  noise: 0.46094
+  unknown: 0.01172
+Peak: 688 | Mean (DC): -148
+--- Neural Network Results ---
+  helloworld: 0.28125
+  noise: 0.59766
+  unknown: 0.12500
+Peak: 1232 | Mean (DC): -104
+--- Neural Network Results ---
+  helloworld: 0.18750
+  noise: 0.73828
+  unknown: 0.07031
+Peak: 1696 | Mean (DC): -79
+--- Neural Network Results ---
+  helloworld: 0.00000
+  noise: 0.00000
+  unknown: 0.99609
+Peak: 1120 | Mean (DC): -124
+--- Neural Network Results ---
+  helloworld: 0.51562
+  noise: 0.48047
+  unknown: 0.00391
+Peak: 2000 | Mean (DC): 91
+--- Neural Network Results ---
+  helloworld: 0.55859
+  noise: 0.34766
+  unknown: 0.09375
+Peak: 720 | Mean (DC): 10
+--- Neural Network Results ---
+  helloworld: 0.70312
+  noise: 0.28906
+  unknown: 0.00781
+Peak: 656 | Mean (DC): -59
+--- Neural Network Results ---
+  helloworld: 0.51562
+  noise: 0.48047
+  unknown: 0.00391
+Peak: 576 | Mean (DC): 25
+--- Neural Network Results ---
+  helloworld: 0.28906
+  noise: 0.13672
+  unknown: 0.57422
+Peak: 448 | Mean (DC): -9
+--- Neural Network Results ---
+  helloworld: 0.74219
+  noise: 0.18750
+  unknown: 0.06641
+Peak: 720 | Mean (DC): -53
+--- Neural Network Results ---
+  helloworld: 0.25000
+  noise: 0.75000
+  unknown: 0.00000
+Peak: 1296 | Mean (DC): -97
+--- Neural Network Results ---
+  helloworld: 0.15234
+  noise: 0.39453
+  unknown: 0.45312
+Peak: 704 | Mean (DC): -114
+--- Neural Network Results ---
+  helloworld: 0.96484
+  noise: 0.01562
+  unknown: 0.01953
+Peak: 1328 | Mean (DC): -69
+--- Neural Network Results ---
+  helloworld: 0.02734
+  noise: 0.00391
+  unknown: 0.96875
+Peak: 1184 | Mean (DC): 4
+--- Neural Network Results ---
+  helloworld: 0.16797
+  noise: 0.80859
+  unknown: 0.02344
+Peak: 1376 | Mean (DC): -113
+--- Neural Network Results ---
+  helloworld: 0.32812
+  noise: 0.60938
+  unknown: 0.05859
+Peak: 496 | Mean (DC): 25
+--- Neural Network Results ---
+  helloworld: 0.26562
+  noise: 0.69531
+  unknown: 0.03516
+Peak: 640 | Mean (DC): 157
+--- Neural Network Results ---
+  helloworld: 0.31641
+  noise: 0.62891
+  unknown: 0.05859
+Peak: 528 | Mean (DC): -116
+--- Neural Network Results ---
+  helloworld: 0.34766
+  noise: 0.64453
+  unknown: 0.00391
+Peak: 576 | Mean (DC): -29
+--- Neural Network Results ---
+  helloworld: 0.72656
+  noise: 0.26172
+  unknown: 0.01172
+Peak: 592 | Mean (DC): -36
+--- Neural Network Results ---
+  helloworld: 0.19922
+  noise: 0.63672
+  unknown: 0.16406
+Peak: 448 | Mean (DC): 16
+--- Neural Network Results ---
+  helloworld: 0.41406
+  noise: 0.58203
+  unknown: 0.00781
+Peak: 656 | Mean (DC): -183
+--- Neural Network Results ---
+  helloworld: 0.07422
+  noise: 0.91406
+  unknown: 0.01172
+Peak: 544 | Mean (DC): -56
+--- Neural Network Results ---
+  helloworld: 0.25000
+  noise: 0.69922
+  unknown: 0.05078
+Peak: 624 | Mean (DC): -113
+--- Neural Network Results ---
+  helloworld: 0.13672
+  noise: 0.85938
+  unknown: 0.00781
+Peak: 480 | Mean (DC): 155
+--- Neural Network Results ---
+  helloworld: 0.31641
+  noise: 0.67578
+  unknown: 0.00781
+Peak: 400 | Mean (DC): 10
+--- Neural Network Results ---
+  helloworld: 0.15625
+  noise: 0.75391
+  unknown: 0.08984
+Peak: 432 | Mean (DC): 33
+--- Neural Network Results ---
+  helloworld: 0.25000
+  noise: 0.75000
+  unknown: 0.00000
+Peak: 800 | Mean (DC): -74
+--- Neural Network Results ---
+  helloworld: 0.82031
+  noise: 0.13672
+  unknown: 0.04297
+Peak: 752 | Mean (DC): 186
+--- Neural Network Results ---
+  helloworld: 0.16016
+  noise: 0.83594
+  unknown: 0.00391
+Peak: 2288 | Mean (DC): -877
+--- Neural Network Results ---
+  helloworld: 0.23047
+  noise: 0.37109
+  unknown: 0.39844
+Peak: 1504 | Mean (DC): 186
+--- Neural Network Results ---
+  helloworld: 0.89844
+  noise: 0.10156
+  unknown: 0.00391
+Peak: 1408 | Mean (DC): -12
+--- Neural Network Results ---
+  helloworld: 0.09766
+  noise: 0.86328
+  unknown: 0.04297
+Peak: 1552 | Mean (DC): 190
+--- Neural Network Results ---
+  helloworld: 0.52344
+  noise: 0.34766
+  unknown: 0.13281
+Peak: 720 | Mean (DC): 226
+--- Neural Network Results ---
+  helloworld: 0.66406
+  noise: 0.33203
+  unknown: 0.00391
+Peak: 1680 | Mean (DC): -195
+--- Neural Network Results ---
+  helloworld: 0.11719
+  noise: 0.61328
+  unknown: 0.26953
+Peak: 816 | Mean (DC): 112
+--- Neural Network Results ---
+  helloworld: 0.19922
+  noise: 0.79297
+  unknown: 0.00781
+Peak: 672 | Mean (DC): 13
+--- Neural Network Results ---
+  helloworld: 0.82812
+  noise: 0.17188
+  unknown: 0.00391
+Peak: 720 | Mean (DC): 162
+--- Neural Network Results ---
+  helloworld: 0.94922
+  noise: 0.05078
+  unknown: 0.00000
+Peak: 640 | Mean (DC): -55
+--- Neural Network Results ---
+  helloworld: 0.33203
+  noise: 0.65625
+  unknown: 0.01172
+Peak: 592 | Mean (DC): 38
+--- Neural Network Results ---
+  helloworld: 0.11328
+  noise: 0.00781
+  unknown: 0.88281
+Peak: 480 | Mean (DC): -91
+--- Neural Network Results ---
+  helloworld: 0.19141
+  noise: 0.75000
+  unknown: 0.05859
+Peak: 560 | Mean (DC): -41
+--- Neural Network Results ---
+  helloworld: 0.18750
+  noise: 0.79297
+  unknown: 0.01562
+Peak: 736 | Mean (DC): -182
+--- Neural Network Results ---
+  helloworld: 0.55078
+  noise: 0.41797
+  unknown: 0.02734
+Peak: 624 | Mean (DC): -86
+--- Neural Network Results ---
+  helloworld: 0.26953
+  noise: 0.70312
+  unknown: 0.02734
+Peak: 736 | Mean (DC): 85
+--- Neural Network Results ---
+  helloworld: 0.84766
+  noise: 0.01953
+  unknown: 0.13281
+Peak: 688 | Mean (DC): -57
+--- Neural Network Results ---
+  helloworld: 0.10547
+  noise: 0.21094
+  unknown: 0.67969
+Peak: 512 | Mean (DC): -11
+--- Neural Network Results ---
+  helloworld: 0.78125
+  noise: 0.21094
+  unknown: 0.00781
+Peak: 464 | Mean (DC): -36
+--- Neural Network Results ---
+  helloworld: 0.19141
+  noise: 0.80469
+  unknown: 0.00391
+Peak: 1424 | Mean (DC): -43
+--- Neural Network Results ---
+  helloworld: 0.34766
+  noise: 0.59766
+  unknown: 0.05469
+Peak: 1424 | Mean (DC): -371
+--- Neural Network Results ---
+  helloworld: 0.05859
+  noise: 0.92188
+  unknown: 0.01953
+Peak: 1024 | Mean (DC): -505
+--- Neural Network Results ---
+  helloworld: 0.12500
+  noise: 0.84766
+  unknown: 0.02734
+Peak: 656 | Mean (DC): 27
+--- Neural Network Results ---
+  helloworld: 0.12891
+  noise: 0.76172
+  unknown: 0.11328
+Peak: 768 | Mean (DC): 63
+--- Neural Network Results ---
+  helloworld: 0.84766
+  noise: 0.13281
+  unknown: 0.01953
+Peak: 752 | Mean (DC): 330
+--- Neural Network Results ---
+  helloworld: 0.44922
+  noise: 0.55078
+  unknown: 0.00391
+Peak: 416 | Mean (DC): -59
+--- Neural Network Results ---
+  helloworld: 0.18750
+  noise: 0.78906
+  unknown: 0.02344
+Peak: 880 | Mean (DC): -168
+--- Neural Network Results ---
+  helloworld: 0.10547
+  noise: 0.87109
+  unknown: 0.02734
+Peak: 1024 | Mean (DC): -147
+--- Neural Network Results ---
+  helloworld: 0.79688
+  noise: 0.05859
+  unknown: 0.14453
+Peak: 1104 | Mean (DC): 113
+--- Neural Network Results ---
+  helloworld: 0.42578
+  noise: 0.42578
+  unknown: 0.15234
+Peak: 1632 | Mean (DC): -391
+--- Neural Network Results ---
+  helloworld: 0.39844
+  noise: 0.14453
+  unknown: 0.45703
+Peak: 5504 | Mean (DC): -114
+--- Neural Network Results ---
+  helloworld: 0.85156
+  noise: 0.00781
+  unknown: 0.14453
+Peak: 816 | Mean (DC): -411
+--- Neural Network Results ---
+  helloworld: 0.42969
+  noise: 0.40234
+  unknown: 0.16406
+Peak: 720 | Mean (DC): 150
+--- Neural Network Results ---
+  helloworld: 0.78516
+  noise: 0.10938
+  unknown: 0.10938
+Peak: 528 | Mean (DC): 48
+--- Neural Network Results ---
+  helloworld: 0.03906
+  noise: 0.93359
+  unknown: 0.02734
+Peak: 1472 | Mean (DC): -791
+--- Neural Network Results ---
+  helloworld: 0.12109
+  noise: 0.67188
+  unknown: 0.21094
+Peak: 736 | Mean (DC): 233
+--- Neural Network Results ---
+  helloworld: 0.09766
+  noise: 0.88281
+  unknown: 0.01953
+Peak: 1216 | Mean (DC): 737
+--- Neural Network Results ---
+  helloworld: 0.03516
+  noise: 0.80078
+  unknown: 0.16406
+Peak: 720 | Mean (DC): 262
+--- Neural Network Results ---
+  helloworld: 0.30859
+  noise: 0.65625
+  unknown: 0.03516
+Peak: 416 | Mean (DC): 22
+--- Neural Network Results ---
+  helloworld: 0.51562
+  noise: 0.48438
+  unknown: 0.00000
+Peak: 8112 | Mean (DC): -172
+--- Neural Network Results ---
+  helloworld: 0.24219
+  noise: 0.67188
+  unknown: 0.08594
+Peak: 544 | Mean (DC): 1
+--- Neural Network Results ---
+  helloworld: 0.14062
+  noise: 0.84375
+  unknown: 0.01172
+Peak: 448 | Mean (DC): -85
+--- Neural Network Results ---
+  helloworld: 0.17578
+  noise: 0.78516
+  unknown: 0.04297
+Peak: 512 | Mean (DC): -25
+--- Neural Network Results ---
+  helloworld: 0.30469
+  noise: 0.69531
+  unknown: 0.00000
+Peak: 432 | Mean (DC): 12
+--- Neural Network Results ---
+  helloworld: 0.08203
+  noise: 0.91797
+  unknown: 0.00000
+Peak: 496 | Mean (DC): -29
+--- Neural Network Results ---
+  helloworld: 0.30078
+  noise: 0.68359
+  unknown: 0.01953
+Peak: 576 | Mean (DC): -72
+--- Neural Network Results ---
+  helloworld: 0.67578
+  noise: 0.27734
+  unknown: 0.04688
+Peak: 720 | Mean (DC): -119
+--- Neural Network Results ---
+  helloworld: 0.45703
+  noise: 0.52344
+  unknown: 0.01953
+Peak: 2992 | Mean (DC): -114
+--- Neural Network Results ---
+  helloworld: 0.22266
+  noise: 0.76953
+  unknown: 0.00391
+Peak: 592 | Mean (DC): -21
+--- Neural Network Results ---
+  helloworld: 0.92188
+  noise: 0.03516
+  unknown: 0.04688
+Peak: 640 | Mean (DC): -27
+--- Neural Network Results ---
+  helloworld: 0.12109
+  noise: 0.87891
+  unknown: 0.00391
+Peak: 656 | Mean (DC): -113
+--- Neural Network Results ---
+  helloworld: 0.30469
+  noise: 0.69141
+  unknown: 0.00781
+Peak: 6480 | Mean (DC): -61
+--- Neural Network Results ---
+  helloworld: 0.25391
+  noise: 0.27344
+  unknown: 0.47266
+Peak: 880 | Mean (DC): -101
+--- Neural Network Results ---
+  helloworld: 0.51172
+  noise: 0.41406
+  unknown: 0.07422
+Peak: 944 | Mean (DC): -147
+--- Neural Network Results ---
+  helloworld: 0.38672
+  noise: 0.35938
+  unknown: 0.25391
+Peak: 1312 | Mean (DC): -7
+--- Neural Network Results ---
+  helloworld: 0.93750
+  noise: 0.05859
+  unknown: 0.00391
+Peak: 1616 | Mean (DC): -200
+--- Neural Network Results ---
+  helloworld: 0.98438
+  noise: 0.01172
+  unknown: 0.00391
+Peak: 11056 | Mean (DC): 2
+--- Neural Network Results ---
+  helloworld: 0.08203
+  noise: 0.89453
+  unknown: 0.02344
+Peak: 20272 | Mean (DC): -390
+--- Neural Network Results ---
+  helloworld: 0.05469
+  noise: 0.48828
+  unknown: 0.45703
+Peak: 6528 | Mean (DC): 172
+--- Neural Network Results ---
+  helloworld: 0.07812
+  noise: 0.84766
+  unknown: 0.07812
+Peak: 2240 | Mean (DC): 35
+--- Neural Network Results ---
+  helloworld: 0.30469
+  noise: 0.69141
+  unknown: 0.00391
+Peak: 816 | Mean (DC): -6
+--- Neural Network Results ---
+  helloworld: 0.61719
+  noise: 0.35938
+  unknown: 0.02344
+Peak: 832 | Mean (DC): -13
+--- Neural Network Results ---
+  helloworld: 0.92578
+  noise: 0.01562
+  unknown: 0.05859
+Peak: 896 | Mean (DC): 179
+--- Neural Network Results ---
+  helloworld: 0.65625
+  noise: 0.25391
+  unknown: 0.08984
+Peak: 960 | Mean (DC): -4
+--- Neural Network Results ---
+  helloworld: 0.24609
+  noise: 0.30078
+  unknown: 0.45312
+Peak: 992 | Mean (DC): 23
+--- Neural Network Results ---
+  helloworld: 0.76953
+  noise: 0.00391
+  unknown: 0.22656
+Peak: 1808 | Mean (DC): -21
+--- Neural Network Results ---
+  helloworld: 0.86328
+  noise: 0.05078
+  unknown: 0.08594
+Peak: 832 | Mean (DC): -6
+--- Neural Network Results ---
+  helloworld: 0.08594
+  noise: 0.37891
+  unknown: 0.53516
+Peak: 656 | Mean (DC): 3
+--- Neural Network Results ---
+  helloworld: 0.73438
+  noise: 0.26172
+  unknown: 0.00391
+Peak: 544 | Mean (DC): -52
+--- Neural Network Results ---
+  helloworld: 0.73438
+  noise: 0.26172
+  unknown: 0.00391
+Peak: 672 | Mean (DC): 81
+--- Neural Network Results ---
+  helloworld: 0.51562
+  noise: 0.44922
+  unknown: 0.03516
+Peak: 736 | Mean (DC): 47
+--- Neural Network Results ---
+  helloworld: 0.74609
+  noise: 0.23438
+  unknown: 0.02344
+Peak: 1408 | Mean (DC): 13
+--- Neural Network Results ---
+  helloworld: 0.17578
+  noise: 0.79688
+  unknown: 0.02344
+Peak: 976 | Mean (DC): -78
+--- Neural Network Results ---
+  helloworld: 0.83203
+  noise: 0.12109
+  unknown: 0.04297
+Peak: 1920 | Mean (DC): -354
+--- Neural Network Results ---
+  helloworld: 0.14062
+  noise: 0.01562
+  unknown: 0.84375
+Peak: 2272 | Mean (DC): 107
+--- Neural Network Results ---
+  helloworld: 0.57422
+  noise: 0.20703
+  unknown: 0.21875
+Peak: 1584 | Mean (DC): -328
+--- Neural Network Results ---
+  helloworld: 0.34375
+  noise: 0.59375
+  unknown: 0.06641
+Peak: 1520 | Mean (DC): -498
+--- Neural Network Results ---
+  helloworld: 0.82031
+  noise: 0.16016
+  unknown: 0.01953
+Peak: 720 | Mean (DC): 114
+--- Neural Network Results ---
+  helloworld: 0.21094
+  noise: 0.15234
+  unknown: 0.63672
+Peak: 1040 | Mean (DC): 282
+--- Neural Network Results ---
+  helloworld: 0.78906
+  noise: 0.08984
+  unknown: 0.12500
+Peak: 864 | Mean (DC): 77
+--- Neural Network Results ---
+  helloworld: 0.63672
+  noise: 0.16406
+  unknown: 0.19922
+Peak: 624 | Mean (DC): 74
+--- Neural Network Results ---
+  helloworld: 0.04297
+  noise: 0.94922
+  unknown: 0.00391
+Peak: 400 | Mean (DC): 53
+--- Neural Network Results ---
+  helloworld: 0.02734
+  noise: 0.94922
+  unknown: 0.02344
+Peak: 496 | Mean (DC): 109
+--- Neural Network Results ---
+  helloworld: 0.54688
+  noise: 0.44531
+  unknown: 0.00781
+Peak: 2432 | Mean (DC): -68
+--- Neural Network Results ---
+  helloworld: 0.07422
+  noise: 0.83203
+  unknown: 0.09375
+Peak: 752 | Mean (DC): -8
+--- Neural Network Results ---
+  helloworld: 0.72266
+  noise: 0.18359
+  unknown: 0.09375
+Peak: 1616 | Mean (DC): -277
+--- Neural Network Results ---
+  helloworld: 0.35547
+  noise: 0.50000
+  unknown: 0.14453
+Peak: 992 | Mean (DC): -190
+--- Neural Network Results ---
+  helloworld: 0.93750
+  noise: 0.05469
+  unknown: 0.00781
+Peak: 976 | Mean (DC): 52
+--- Neural Network Results ---
+  helloworld: 0.77734
+  noise: 0.12109
+  unknown: 0.10156
+Peak: 784 | Mean (DC): -27
+--- Neural Network Results ---
+  helloworld: 0.81250
+  noise: 0.17969
+  unknown: 0.00781
+Peak: 2224 | Mean (DC): 142
+--- Neural Network Results ---
+  helloworld: 0.06641
+  noise: 0.00000
+  unknown: 0.93359
+Peak: 4720 | Mean (DC): 62
+--- Neural Network Results ---
+  helloworld: 0.46484
+  noise: 0.53125
+  unknown: 0.00391
+Peak: 2416 | Mean (DC): -874
+--- Neural Network Results ---
+  helloworld: 0.41016
+  noise: 0.17969
+  unknown: 0.41016
+Peak: 1008 | Mean (DC): 184
+--- Neural Network Results ---
+  helloworld: 0.44531
+  noise: 0.44531
+  unknown: 0.10547
+Peak: 1456 | Mean (DC): 293
+--- Neural Network Results ---
+  helloworld: 0.29688
+  noise: 0.58984
+  unknown: 0.11328
+Peak: 768 | Mean (DC): 129
+--- Neural Network Results ---
+  helloworld: 0.07422
+  noise: 0.47656
+  unknown: 0.44531
+Peak: 512 | Mean (DC): -39
+--- Neural Network Results ---
+  helloworld: 0.65234
+  noise: 0.28516
+  unknown: 0.06250
+Peak: 1760 | Mean (DC): -45
+--- Neural Network Results ---
+  helloworld: 0.66406
+  noise: 0.31250
+  unknown: 0.02344
+Peak: 3440 | Mean (DC): -201
+--- Neural Network Results ---
+  helloworld: 0.16406
+  noise: 0.10156
+  unknown: 0.73438
+Peak: 1296 | Mean (DC): -667
+--- Neural Network Results ---
+  helloworld: 0.88672
+  noise: 0.10547
+  unknown: 0.00391
+Peak: 1104 | Mean (DC): -4
+--- Neural Network Results ---
+  helloworld: 0.50781
+  noise: 0.36328
+  unknown: 0.12891
+Peak: 672 | Mean (DC): 181
+--- Neural Network Results ---
+  helloworld: 0.79688
+  noise: 0.18750
+  unknown: 0.01172
+Peak: 576 | Mean (DC): 145
+--- Neural Network Results ---
+  helloworld: 0.10938
+  noise: 0.56641
+  unknown: 0.32812
+Peak: 1744 | Mean (DC): -571
+--- Neural Network Results ---
+  helloworld: 0.54688
+  noise: 0.19531
+  unknown: 0.25781
+Peak: 752 | Mean (DC): -65
+--- Neural Network Results ---
+  helloworld: 0.27344
+  noise: 0.71094
+  unknown: 0.01562
+Peak: 1056 | Mean (DC): 203
+--- Neural Network Results ---
+  helloworld: 0.05078
+  noise: 0.89062
+  unknown: 0.05859
+Peak: 2208 | Mean (DC): -71
+--- Neural Network Results ---
+  helloworld: 0.59375
+  noise: 0.24219
+  unknown: 0.16016
+Peak: 864 | Mean (DC): 89
+--- Neural Network Results ---
+  helloworld: 0.14062
+  noise: 0.82812
+  unknown: 0.03125
+Peak: 816 | Mean (DC): 141
+--- Neural Network Results ---
+  helloworld: 0.92188
+  noise: 0.03906
+  unknown: 0.03906
+Peak: 1792 | Mean (DC): -596
+--- Neural Network Results ---
+  helloworld: 0.59766
+  noise: 0.39844
+  unknown: 0.00391
+Peak: 944 | Mean (DC): -291
+--- Neural Network Results ---
+  helloworld: 0.77344
+  noise: 0.21094
+  unknown: 0.01562
+Peak: 624 | Mean (DC): -23
+--- Neural Network Results ---
+  helloworld: 0.66016
+  noise: 0.11719
+  unknown: 0.21875
+Peak: 896 | Mean (DC): 125
+--- Neural Network Results ---
+  helloworld: 0.86328
+  noise: 0.13672
+  unknown: 0.00000
+Peak: 720 | Mean (DC): 120
+--- Neural Network Results ---
+  helloworld: 0.52734
+  noise: 0.10156
+  unknown: 0.37500
+Peak: 1024 | Mean (DC): -183
+--- Neural Network Results ---
+  helloworld: 0.14453
+  noise: 0.85156
+  unknown: 0.00781
+Peak: 1200 | Mean (DC): 59
+--- Neural Network Results ---
+  helloworld: 0.67188
+  noise: 0.27734
+  unknown: 0.05078
+Peak: 1264 | Mean (DC): 354
+--- Neural Network Results ---
+  helloworld: 0.62500
+  noise: 0.29297
+  unknown: 0.08203
+Peak: 656 | Mean (DC): 53
+--- Neural Network Results ---
+  helloworld: 0.96875
+  noise: 0.02734
+  unknown: 0.00391
+Peak: 848 | Mean (DC): 150
+--- Neural Network Results ---
+  helloworld: 0.63672
+  noise: 0.34375
+  unknown: 0.02344
+Peak: 960 | Mean (DC): 320
+--- Neural Network Results ---
+  helloworld: 0.86328
+  noise: 0.13672
+  unknown: 0.00000
+Peak: 832 | Mean (DC): -15
+--- Neural Network Results ---
+  helloworld: 0.96875
+  noise: 0.02734
+  unknown: 0.00391
+Peak: 688 | Mean (DC): -139
+--- Neural Network Results ---
+  helloworld: 0.98828
+  noise: 0.00391
+  unknown: 0.00781
+Peak: 496 | Mean (DC): 63
+--- Neural Network Results ---
+  helloworld: 0.28906
+  noise: 0.69922
+  unknown: 0.01172
+Peak: 528 | Mean (DC): -23
+--- Neural Network Results ---
+  helloworld: 0.28125
+  noise: 0.59766
+  unknown: 0.12500
+Peak: 1232 | Mean (DC): -54
+--- Neural Network Results ---
+  helloworld: 0.74219
+  noise: 0.25000
+  unknown: 0.00781
+Peak: 1280 | Mean (DC): 5
+--- Neural Network Results ---
+  helloworld: 0.54688
+  noise: 0.25781
+  unknown: 0.19531
+Peak: 1472 | Mean (DC): 24
+--- Neural Network Results ---
+  helloworld: 0.06641
+  noise: 0.40234
+  unknown: 0.53125
+Peak: 816 | Mean (DC): -18
+--- Neural Network Results ---
+  helloworld: 0.83984
+  noise: 0.10547
+  unknown: 0.05469
+Peak: 3840 | Mean (DC): -39
+--- Neural Network Results ---
+  helloworld: 0.48828
+  noise: 0.48828
+  unknown: 0.02344
+Peak: 2608 | Mean (DC): -4
+--- Neural Network Results ---
+  helloworld: 0.59375
+  noise: 0.16016
+  unknown: 0.24219
+Peak: 2432 | Mean (DC): -658
+--- Neural Network Results ---
+  helloworld: 0.13281
+  noise: 0.79688
+  unknown: 0.06641
+Peak: 1184 | Mean (DC): -388
+--- Neural Network Results ---
+  helloworld: 0.24219
+  noise: 0.67188
+  unknown: 0.08594
+Peak: 768 | Mean (DC): -6
+--- Neural Network Results ---
+  helloworld: 0.97266
+  noise: 0.02734
+  unknown: 0.00000
+Peak: 1136 | Mean (DC): -72
+--- Neural Network Results ---
+  helloworld: 0.07812
+  noise: 0.90234
+  unknown: 0.02344
+Peak: 1216 | Mean (DC): 142
+--- Neural Network Results ---
+  helloworld: 0.27344
+  noise: 0.71875
+  unknown: 0.00781
+Peak: 1104 | Mean (DC): 306
+--- Neural Network Results ---
+  helloworld: 0.14844
+  noise: 0.83203
+  unknown: 0.01562
+Peak: 1168 | Mean (DC): 256
+--- Neural Network Results ---
+  helloworld: 0.05469
+  noise: 0.94531
+  unknown: 0.00000
+Peak: 1200 | Mean (DC): 125
+--- Neural Network Results ---
+  helloworld: 0.16016
+  noise: 0.82422
+  unknown: 0.01562
+Peak: 1360 | Mean (DC): -21
+--- Neural Network Results ---
+  helloworld: 0.13672
+  noise: 0.85938
+  unknown: 0.00391
+Peak: 1168 | Mean (DC): -44
+--- Neural Network Results ---
+  helloworld: 0.64844
+  noise: 0.25000
+  unknown: 0.10156
+Peak: 4688 | Mean (DC): -54
+--- Neural Network Results ---
+  helloworld: 0.06250
+  noise: 0.91797
+  unknown: 0.01562
+Peak: 512 | Mean (DC): -60
+--- Neural Network Results ---
+  helloworld: 0.18750
+  noise: 0.78906
+  unknown: 0.02344
+Peak: 512 | Mean (DC): -7
+--- Neural Network Results ---
+  helloworld: 0.30859
+  noise: 0.65625
+  unknown: 0.03516
+Peak: 448 | Mean (DC): -95
+--- Neural Network Results ---
+  helloworld: 0.01953
+  noise: 0.97656
+  unknown: 0.00000
+Peak: 1056 | Mean (DC): -85
+--- Neural Network Results ---
+  helloworld: 0.28516
+  noise: 0.69141
+  unknown: 0.02344
+Peak: 1104 | Mean (DC): 23
+--- Neural Network Results ---
+  helloworld: 0.15625
+  noise: 0.82031
+  unknown: 0.02344
+Peak: 2160 | Mean (DC): -51
+--- Neural Network Results ---
+  helloworld: 0.32031
+  noise: 0.22656
+  unknown: 0.45312
+Peak: 896 | Mean (DC): -24
+--- Neural Network Results ---
+  helloworld: 0.55078
+  noise: 0.44922
+  unknown: 0.00000
+Peak: 608 | Mean (DC): -91
+--- Neural Network Results ---
+  helloworld: 0.27344
+  noise: 0.71484
+  unknown: 0.01172
+Peak: 880 | Mean (DC): 60
+--- Neural Network Results ---
+  helloworld: 0.23828
+  noise: 0.75781
+  unknown: 0.00391
+Peak: 1552 | Mean (DC): -38
+--- Neural Network Results ---
+  helloworld: 0.21484
+  noise: 0.78125
+  unknown: 0.00391
+Peak: 576 | Mean (DC): -23
+--- Neural Network Results ---
+  helloworld: 0.26172
+  noise: 0.73047
+  unknown: 0.01172
+Peak: 1504 | Mean (DC): -84
+--- Neural Network Results ---
+  helloworld: 0.50781
+  noise: 0.47266
+  unknown: 0.01953
+Peak: 1648 | Mean (DC): -179
+--- Neural Network Results ---
+  helloworld: 0.95312
+  noise: 0.04297
+  unknown: 0.00391
+Peak: 1264 | Mean (DC): 21
+--- Neural Network Results ---
+  helloworld: 0.05859
+  noise: 0.07422
+  unknown: 0.86719
+Peak: 1056 | Mean (DC): 95
+--- Neural Network Results ---
+  helloworld: 0.63281
+  noise: 0.36719
+  unknown: 0.00000
+Peak: 1776 | Mean (DC): -58
+--- Neural Network Results ---
+  helloworld: 0.67969
+  noise: 0.32031
+  unknown: 0.00391
+Peak: 6848 | Mean (DC): -158
+--- Neural Network Results ---
+  helloworld: 0.86328
+  noise: 0.10938
+  unknown: 0.02344
+Peak: 544 | Mean (DC): -58
+--- Neural Network Results ---
+  helloworld: 0.34766
+  noise: 0.60156
+  unknown: 0.04688
+Peak: 720 | Mean (DC): -28
+--- Neural Network Results ---
+  helloworld: 0.14062
+  noise: 0.72266
+  unknown: 0.14062
+Peak: 2048 | Mean (DC): -336
+--- Neural Network Results ---
+  helloworld: 0.71875
+  noise: 0.23828
+  unknown: 0.04297
+Peak: 3984 | Mean (DC): -834
+--- Neural Network Results ---
+  helloworld: 0.08203
+  noise: 0.91406
+  unknown: 0.00391
+Peak: 1664 | Mean (DC): 499
+--- Neural Network Results ---
+  helloworld: 0.56250
+  noise: 0.42969
+  unknown: 0.00781
+Peak: 2672 | Mean (DC): 208
+--- Neural Network Results ---
+  helloworld: 0.50391
+  noise: 0.31250
+  unknown: 0.17969
+Peak: 1264 | Mean (DC): 241
+--- Neural Network Results ---
+  helloworld: 0.95312
+  noise: 0.04297
+  unknown: 0.00000
+Peak: 1344 | Mean (DC): 170
+--- Neural Network Results ---
+  helloworld: 0.36328
+  noise: 0.62500
+  unknown: 0.01172
+Peak: 1120 | Mean (DC): 87
+--- Neural Network Results ---
+  helloworld: 0.17578
+  noise: 0.59766
+  unknown: 0.23047
+Peak: 656 | Mean (DC): -58
+--- Neural Network Results ---
+  helloworld: 0.01562
+  noise: 0.97266
+  unknown: 0.01172
+Peak: 704 | Mean (DC): -86
+--- Neural Network Results ---
+  helloworld: 0.91797
+  noise: 0.07812
+  unknown: 0.00781
+Peak: 1456 | Mean (DC): -109
+--- Neural Network Results ---
+  helloworld: 0.16016
+  noise: 0.77734
+  unknown: 0.06250
+Peak: 896 | Mean (DC): 15
+--- Neural Network Results ---
+  helloworld: 0.64062
+  noise: 0.34766
+  unknown: 0.01172
+Peak: 640 | Mean (DC): -151
+--- Neural Network Results ---
+  helloworld: 0.64844
+  noise: 0.34766
+  unknown: 0.00391
+Peak: 656 | Mean (DC): -8
+--- Neural Network Results ---
+  helloworld: 0.06250
+  noise: 0.93750
+  unknown: 0.00000
+Peak: 912 | Mean (DC): -87
+--- Neural Network Results ---
+  helloworld: 0.09375
+  noise: 0.90234
+  unknown: 0.00391
+Peak: 1536 | Mean (DC): -461
+--- Neural Network Results ---
+  helloworld: 0.03125
+  noise: 0.95703
+  unknown: 0.01172
+Peak: 1328 | Mean (DC): -272
+--- Neural Network Results ---
+  helloworld: 0.60938
+  noise: 0.37891
+  unknown: 0.01172
+Peak: 864 | Mean (DC): 280
+--- Neural Network Results ---
+  helloworld: 0.09766
+  noise: 0.03516
+  unknown: 0.86719
+Peak: 2400 | Mean (DC): -17
+--- Neural Network Results ---
+  helloworld: 0.35156
+  noise: 0.53125
+  unknown: 0.11719
+Peak: 2064 | Mean (DC): -601
+--- Neural Network Results ---
+  helloworld: 0.08203
+  noise: 0.91016
+  unknown: 0.00391
+Peak: 1024 | Mean (DC): -46
+--- Neural Network Results ---
+  helloworld: 0.06641
+  noise: 0.93359
+  unknown: 0.00391
+Peak: 944 | Mean (DC): 264
+--- Neural Network Results ---
+  helloworld: 0.05469
+  noise: 0.92969
+  unknown: 0.01172
+Peak: 624 | Mean (DC): -97
+--- Neural Network Results ---
+  helloworld: 0.06641
+  noise: 0.85547
+  unknown: 0.07812
+Peak: 480 | Mean (DC): -50
+--- Neural Network Results ---
+  helloworld: 0.35156
+  noise: 0.64844
+  unknown: 0.00000
+Peak: 496 | Mean (DC): 138
+--- Neural Network Results ---
+  helloworld: 0.16406
+  noise: 0.74219
+  unknown: 0.09375
+Peak: 656 | Mean (DC): 81
+--- Neural Network Results ---
+  helloworld: 0.04688
+  noise: 0.67578
+  unknown: 0.27734
+Peak: 608 | Mean (DC): -22
+--- Neural Network Results ---
+  helloworld: 0.89844
+  noise: 0.10156
+  unknown: 0.00391
+Peak: 944 | Mean (DC): -365
+--- Neural Network Results ---
+  helloworld: 0.07031
+  noise: 0.88281
+  unknown: 0.04688
+Peak: 624 | Mean (DC): -190
+--- Neural Network Results ---
+  helloworld: 0.13672
+  noise: 0.86328
+  unknown: 0.00000
+Peak: 640 | Mean (DC): 146
+--- Neural Network Results ---
+  helloworld: 0.67188
+  noise: 0.19531
+  unknown: 0.12891
+Peak: 928 | Mean (DC): -301
+--- Neural Network Results ---
+  helloworld: 0.91797
+  noise: 0.07812
+  unknown: 0.00391
+Peak: 848 | Mean (DC): 261
+--- Neural Network Results ---
+  helloworld: 0.91016
+  noise: 0.07422
+  unknown: 0.01562
+Peak: 896 | Mean (DC): 133
+--- Neural Network Results ---
+  helloworld: 0.02734
+  noise: 0.96484
+  unknown: 0.00781
+Peak: 848 | Mean (DC): -155
+--- Neural Network Results ---
+  helloworld: 0.03125
+  noise: 0.96484
+  unknown: 0.00391
+Peak: 1296 | Mean (DC): 188
+--- Neural Network Results ---
+  helloworld: 0.90625
+  noise: 0.04297
+  unknown: 0.05078
+Peak: 960 | Mean (DC): 20
+--- Neural Network Results ---
+  helloworld: 0.58984
+  noise: 0.14844
+  unknown: 0.25781
+Peak: 1168 | Mean (DC): -221
+--- Neural Network Results ---
+  helloworld: 0.08984
+  noise: 0.91016
+  unknown: 0.00391
+Peak: 736 | Mean (DC): -18
+--- Neural Network Results ---
+  helloworld: 0.46875
+  noise: 0.21875
+  unknown: 0.31250
+Peak: 1168 | Mean (DC): 148
+--- Neural Network Results ---
+  helloworld: 0.83203
+  noise: 0.16016
+  unknown: 0.00391
+Peak: 2480 | Mean (DC): -59
+--- Neural Network Results ---
+  helloworld: 0.27344
+  noise: 0.71094
+  unknown: 0.01562
+Peak: 1008 | Mean (DC): -173
+--- Neural Network Results ---
+  helloworld: 0.17578
+  noise: 0.80078
+  unknown: 0.01953
+Peak: 512 | Mean (DC): 109
+--- Neural Network Results ---
+  helloworld: 0.01953
+  noise: 0.98047
+  unknown: 0.00000
+Peak: 752 | Mean (DC): 155
+--- Neural Network Results ---
+  helloworld: 0.16016
+  noise: 0.83594
+  unknown: 0.00391
+Peak: 576 | Mean (DC): 67
+--- Neural Network Results ---
+  helloworld: 0.16016
+  noise: 0.82812
+  unknown: 0.01172
+Peak: 640 | Mean (DC): -58
+--- Neural Network Results ---
+  helloworld: 0.71094
+  noise: 0.27344
+  unknown: 0.01562
+Peak: 784 | Mean (DC): -188
+--- Neural Network Results ---
+  helloworld: 0.28125
+  noise: 0.68359
+  unknown: 0.03516
+Peak: 480 | Mean (DC): -64
+--- Neural Network Results ---
+  helloworld: 0.08203
+  noise: 0.90625
+  unknown: 0.01172
+Peak: 704 | Mean (DC): -9
+--- Neural Network Results ---
+  helloworld: 0.18359
+  noise: 0.42188
+  unknown: 0.39453
+Peak: 848 | Mean (DC): -109
+--- Neural Network Results ---
+  helloworld: 0.76172
+  noise: 0.20703
+  unknown: 0.03125
+Peak: 592 | Mean (DC): 54
+--- Neural Network Results ---
+  helloworld: 0.46484
+  noise: 0.53125
+  unknown: 0.00391
+Peak: 912 | Mean (DC): 44
+--- Neural Network Results ---
+  helloworld: 0.09766
+  noise: 0.87891
+  unknown: 0.02344
+Peak: 1904 | Mean (DC): -925
+--- Neural Network Results ---
+  helloworld: 0.04688
+  noise: 0.00781
+  unknown: 0.94531
+Peak: 928 | Mean (DC): 236
+--- Neural Network Results ---
+  helloworld: 0.15234
+  noise: 0.83984
+  unknown: 0.00781
+Peak: 864 | Mean (DC): 323
+--- Neural Network Results ---
+  helloworld: 0.53125
+  noise: 0.26562
+  unknown: 0.20312
+Peak: 688 | Mean (DC): 207
+--- Neural Network Results ---
+  helloworld: 0.10547
+  noise: 0.08594
+  unknown: 0.81250
+Peak: 640 | Mean (DC): 108
+--- Neural Network Results ---
+  helloworld: 0.54688
+  noise: 0.44531
+  unknown: 0.00391
+Peak: 560 | Mean (DC): 22
+--- Neural Network Results ---
+  helloworld: 0.88281
+  noise: 0.10547
+  unknown: 0.01172
+Peak: 496 | Mean (DC): -39
+--- Neural Network Results ---
+  helloworld: 0.11328
+  noise: 0.87891
+  unknown: 0.00781
+Peak: 464 | Mean (DC): -66
+--- Neural Network Results ---
+  helloworld: 0.93359
+  noise: 0.03906
+  unknown: 0.02734
+Peak: 592 | Mean (DC): 127
+--- Neural Network Results ---
+  helloworld: 0.93750
+  noise: 0.05469
+  unknown: 0.00391
+Peak: 464 | Mean (DC): 63
+--- Neural Network Results ---
+  helloworld: 0.27734
+  noise: 0.71875
+  unknown: 0.00391
+Peak: 592 | Mean (DC): -13
+--- Neural Network Results ---
+  helloworld: 0.00781
+  noise: 0.09375
+  unknown: 0.89844
+Peak: 672 | Mean (DC): -62
+--- Neural Network Results ---
+  helloworld: 0.39453
+  noise: 0.48438
+  unknown: 0.12109
+Peak: 1104 | Mean (DC): -306
+--- Neural Network Results ---
+  helloworld: 0.66016
+  noise: 0.10547
+  unknown: 0.23438
+Peak: 1056 | Mean (DC): -309
+--- Neural Network Results ---
+  helloworld: 0.63672
+  noise: 0.30078
+  unknown: 0.06250
+Peak: 1680 | Mean (DC): 125
+--- Neural Network Results ---
+  helloworld: 0.55859
+  noise: 0.42578
+  unknown: 0.01562
+Peak: 13968 | Mean (DC): 41
+--- Neural Network Results ---
+  helloworld: 0.50000
+  noise: 0.03516
+  unknown: 0.46484
+Peak: 752 | Mean (DC): 81
+--- Neural Network Results ---
+  helloworld: 0.15234
+  noise: 0.84766
+  unknown: 0.00000
+Peak: 608 | Mean (DC): 76
+--- Neural Network Results ---
+  helloworld: 0.08203
+  noise: 0.83203
+  unknown: 0.08594
+Peak: 1072 | Mean (DC): 155
+--- Neural Network Results ---
+  helloworld: 0.89453
+  noise: 0.01562
+  unknown: 0.09375
+Peak: 656 | Mean (DC): -28
+--- Neural Network Results ---
+  helloworld: 0.01562
+  noise: 0.98047
+  unknown: 0.00391
+Peak: 544 | Mean (DC): 3
+--- Neural Network Results ---
+  helloworld: 0.62891
+  noise: 0.21094
+  unknown: 0.16016
+Peak: 816 | Mean (DC): -17
+--- Neural Network Results ---
+  helloworld: 0.59766
+  noise: 0.10156
+  unknown: 0.30078
+Peak: 688 | Mean (DC): -72
+--- Neural Network Results ---
+  helloworld: 0.07422
+  noise: 0.85547
+  unknown: 0.07422
+Peak: 976 | Mean (DC): -129
+--- Neural Network Results ---
+  helloworld: 0.25781
+  noise: 0.72266
+  unknown: 0.01953
+Peak: 800 | Mean (DC): -15
+--- Neural Network Results ---
+  helloworld: 0.10547
+  noise: 0.89062
+  unknown: 0.00000
+Peak: 640 | Mean (DC): -40
+--- Neural Network Results ---
+  helloworld: 0.36328
+  noise: 0.62891
+  unknown: 0.00391
+Peak: 1072 | Mean (DC): -68
+--- Neural Network Results ---
+  helloworld: 0.08594
+  noise: 0.88672
+  unknown: 0.02734
+Peak: 1120 | Mean (DC): 39
+--- Neural Network Results ---
+  helloworld: 0.06250
+  noise: 0.91797
+  unknown: 0.01953
+Peak: 912 | Mean (DC): -357
+--- Neural Network Results ---
+  helloworld: 0.27734
+  noise: 0.72266
+  unknown: 0.00391
+Peak: 976 | Mean (DC): -68
+--- Neural Network Results ---
+  helloworld: 0.06641
+  noise: 0.93359
+  unknown: 0.00000
+Peak: 928 | Mean (DC): -78
+--- Neural Network Results ---
+  helloworld: 0.61719
+  noise: 0.38281
+  unknown: 0.00000
+Peak: 960 | Mean (DC): 282
+--- Neural Network Results ---
+  helloworld: 0.42578
+  noise: 0.55859
+  unknown: 0.01562
+Peak: 1312 | Mean (DC): -358
+--- Neural Network Results ---
+  helloworld: 0.24609
+  noise: 0.74219
+  unknown: 0.01172
+Peak: 1520 | Mean (DC): 142
+--- Neural Network Results ---
+  helloworld: 0.27344
+  noise: 0.71484
+  unknown: 0.01172
+Peak: 880 | Mean (DC): -122
+--- Neural Network Results ---
+  helloworld: 0.03906
+  noise: 0.95312
+  unknown: 0.00781
+Peak: 1024 | Mean (DC): 168
+--- Neural Network Results ---
+  helloworld: 0.14453
+  noise: 0.85547
+  unknown: 0.00000
+Peak: 960 | Mean (DC): 0
+--- Neural Network Results ---
+  helloworld: 0.65625
+  noise: 0.30859
+  unknown: 0.03516
+Peak: 544 | Mean (DC): -3
+--- Neural Network Results ---
+  helloworld: 0.12109
+  noise: 0.87109
+  unknown: 0.00781
+Peak: 1056 | Mean (DC): -25
+--- Neural Network Results ---
+  helloworld: 0.80859
+  noise: 0.19141
+  unknown: 0.00000
+Peak: 960 | Mean (DC): 2
+--- Neural Network Results ---
+  helloworld: 0.25000
+  noise: 0.74609
+  unknown: 0.00391
+Peak: 1024 | Mean (DC): -105
+--- Neural Network Results ---
+  helloworld: 0.23828
+  noise: 0.76172
+  unknown: 0.00000
+Peak: 1248 | Mean (DC): 75
+--- Neural Network Results ---
+  helloworld: 0.08984
+  noise: 0.79297
+  unknown: 0.11719
+Peak: 640 | Mean (DC): -39
+--- Neural Network Results ---
+  helloworld: 0.34375
+  noise: 0.63672
+  unknown: 0.01953
+Peak: 512 | Mean (DC): 42
+--- Neural Network Results ---
+  helloworld: 0.13672
+  noise: 0.76562
+  unknown: 0.09766
+Peak: 480 | Mean (DC): -1
+--- Neural Network Results ---
+  helloworld: 0.07812
+  noise: 0.90625
+  unknown: 0.01562
+Peak: 784 | Mean (DC): -16
+--- Neural Network Results ---
+  helloworld: 0.08984
+  noise: 0.91016
+  unknown: 0.00000
+Peak: 1088 | Mean (DC): -40
+--- Neural Network Results ---
+  helloworld: 0.23438
+  noise: 0.75000
+  unknown: 0.01562
+Peak: 992 | Mean (DC): 48
+--- Neural Network Results ---
+  helloworld: 0.52734
+  noise: 0.46094
+  unknown: 0.01562
+Peak: 896 | Mean (DC): -57
+--- Neural Network Results ---
+  helloworld: 0.09375
+  noise: 0.89844
+  unknown: 0.00781
+Peak: 1136 | Mean (DC): -65
+--- Neural Network Results ---
+  helloworld: 0.01953
+  noise: 0.97656
+  unknown: 0.00000
+Peak: 1072 | Mean (DC): -27
+--- Neural Network Results ---
+  helloworld: 0.05469
+  noise: 0.92969
+  unknown: 0.01562
+Peak: 560 | Mean (DC): -63
+--- Neural Network Results ---
+  helloworld: 0.61719
+  noise: 0.35547
+  unknown: 0.02734
+Peak: 832 | Mean (DC): -7
+--- Neural Network Results ---
+  helloworld: 0.71875
+  noise: 0.23828
+  unknown: 0.04297
+Peak: 768 | Mean (DC): 84
+--- Neural Network Results ---
+  helloworld: 0.27344
+  noise: 0.10547
+  unknown: 0.62109
+Peak: 448 | Mean (DC): -27
+--- Neural Network Results ---
+  helloworld: 0.44531
+  noise: 0.54688
+  unknown: 0.00781
+Peak: 2160 | Mean (DC): -163
+--- Neural Network Results ---
+  helloworld: 0.14453
+  noise: 0.79297
+  unknown: 0.06250
+Peak: 464 | Mean (DC): -63
+--- Neural Network Results ---
+  helloworld: 0.01953
+  noise: 0.97656
+  unknown: 0.00391
+Peak: 512 | Mean (DC): 52
+--- Neural Network Results ---
+  helloworld: 0.12109
+  noise: 0.87891
+  unknown: 0.00000
+Peak: 496 | Mean (DC): 89
+--- Neural Network Results ---
+  helloworld: 0.19141
+  noise: 0.75000
+  unknown: 0.05859
+Peak: 608 | Mean (DC): -68
+--- Neural Network Results ---
+  helloworld: 0.01953
+  noise: 0.97656
+  unknown: 0.00391
+Peak: 592 | Mean (DC): -85
+--- Neural Network Results ---
+  helloworld: 0.36719
+  noise: 0.63281
+  unknown: 0.00000
+Peak: 400 | Mean (DC): -6
+--- Neural Network Results ---
+  helloworld: 0.02734
+  noise: 0.97266
+  unknown: 0.00391
+Peak: 464 | Mean (DC): -21
+--- Neural Network Results ---
+  helloworld: 0.42969
+  noise: 0.56641
+  unknown: 0.00000
+Peak: 464 | Mean (DC): 0
+--- Neural Network Results ---
+  helloworld: 0.10547
+  noise: 0.89453
+  unknown: 0.00000
+Peak: 784 | Mean (DC): -98
+--- Neural Network Results ---
+  helloworld: 0.00391
+  noise: 0.99219
+  unknown: 0.00391
+Peak: 640 | Mean (DC): 4
+--- Neural Network Results ---
+  helloworld: 0.79297
+  noise: 0.17578
+  unknown: 0.03125
+Peak: 544 | Mean (DC): -79
+--- Neural Network Results ---
+  helloworld: 0.33203
+  noise: 0.65625
+  unknown: 0.01172
+Peak: 480 | Mean (DC): 1
+--- Neural Network Results ---
+  helloworld: 0.21094
+  noise: 0.73047
+  unknown: 0.05859
+Peak: 336 | Mean (DC): -25
+--- Neural Network Results ---
+  helloworld: 0.08203
+  noise: 0.91016
+  unknown: 0.00781
+Peak: 640 | Mean (DC): -25
+--- Neural Network Results ---
+  helloworld: 0.57812
+  noise: 0.35938
+  unknown: 0.06641
+Peak: 816 | Mean (DC): -25
+--- Neural Network Results ---
+  helloworld: 0.50391
+  noise: 0.22266
+  unknown: 0.27344
+Peak: 1984 | Mean (DC): -57
+--- Neural Network Results ---
+  helloworld: 0.39844
+  noise: 0.55859
+  unknown: 0.04297
+Peak: 480 | Mean (DC): 13
+--- Neural Network Results ---
+  helloworld: 0.57422
+  noise: 0.40625
+  unknown: 0.01953
+Peak: 384 | Mean (DC): 29
+--- Neural Network Results ---
+  helloworld: 0.05078
+  noise: 0.94141
+  unknown: 0.00781
+Peak: 544 | Mean (DC): 36
+--- Neural Network Results ---
+  helloworld: 0.10547
+  noise: 0.89062
+  unknown: 0.00391
+Peak: 448 | Mean (DC): -24
+--- Neural Network Results ---
+  helloworld: 0.06250
+  noise: 0.89844
+  unknown: 0.04297
+Peak: 720 | Mean (DC): -39
+--- Neural Network Results ---
+  helloworld: 0.30469
+  noise: 0.64844
+  unknown: 0.04688
+Peak: 480 | Mean (DC): -41
+--- Neural Network Results ---
+  helloworld: 0.44531
+  noise: 0.54688
+  unknown: 0.00391
+Peak: 992 | Mean (DC): -10
+--- Neural Network Results ---
+  helloworld: 0.50781
+  noise: 0.47656
+  unknown: 0.01562
+Peak: 416 | Mean (DC): -23
+--- Neural Network Results ---
+  helloworld: 0.83594
+  noise: 0.16016
+  unknown: 0.00000
+Peak: 608 | Mean (DC): -68
+--- Neural Network Results ---
+  helloworld: 0.24609
+  noise: 0.73828
+  unknown: 0.01562
+Peak: 1040 | Mean (DC): -5
+--- Neural Network Results ---
+  helloworld: 0.05078
+  noise: 0.94922
+  unknown: 0.00391
+Peak: 736 | Mean (DC): -33
+--- Neural Network Results ---
+  helloworld: 0.27734
+  noise: 0.71875
+  unknown: 0.00391
+Peak: 560 | Mean (DC): -4
+--- Neural Network Results ---
+  helloworld: 0.74609
+  noise: 0.25000
+  unknown: 0.00391
+Peak: 736 | Mean (DC): -185
+--- Neural Network Results ---
+  helloworld: 0.46094
+  noise: 0.49219
+  unknown: 0.04688
+Peak: 592 | Mean (DC): -76
+--- Neural Network Results ---
+  helloworld: 0.31250
+  noise: 0.66406
+  unknown: 0.02344
+Peak: 432 | Mean (DC): 16
+--- Neural Network Results ---
+  helloworld: 0.04297
+  noise: 0.92969
+  unknown: 0.02734
+Peak: 768 | Mean (DC): 31
+--- Neural Network Results ---
+  helloworld: 0.30859
+  noise: 0.43750
+  unknown: 0.25391
+Peak: 432 | Mean (DC): 29
+--- Neural Network Results ---
+  helloworld: 0.07422
+  noise: 0.92188
+  unknown: 0.00391
+Peak: 688 | Mean (DC): -115
+--- Neural Network Results ---
+  helloworld: 0.98438
+  noise: 0.00781
+  unknown: 0.01172
+Peak: 800 | Mean (DC): -138
+--- Neural Network Results ---
+  helloworld: 0.55078
+  noise: 0.44922
+  unknown: 0.00391
+Peak: 1248 | Mean (DC): -449
+--- Neural Network Results ---
+  helloworld: 0.29688
+  noise: 0.67188
+  unknown: 0.03125
+Peak: 2064 | Mean (DC): -539
+--- Neural Network Results ---
+  helloworld: 0.63672
+  noise: 0.06641
+  unknown: 0.30078
+Peak: 736 | Mean (DC): 74
+--- Neural Network Results ---
+  helloworld: 0.16016
+  noise: 0.83203
+  unknown: 0.00781
+Peak: 864 | Mean (DC): 381
+--- Neural Network Results ---
+  helloworld: 0.96875
+  noise: 0.03125
+  unknown: 0.00000
+Peak: 720 | Mean (DC): 203
+--- Neural Network Results ---
+  helloworld: 0.69531
+  noise: 0.03516
+  unknown: 0.26562
+Peak: 1072 | Mean (DC): 158
+--- Neural Network Results ---
+  helloworld: 0.50391
+  noise: 0.46875
+  unknown: 0.02734
+Peak: 1392 | Mean (DC): -750
+--- Neural Network Results ---
+  helloworld: 0.82031
+  noise: 0.16797
+  unknown: 0.01172
+Peak: 1280 | Mean (DC): 210
+--- Neural Network Results ---
+  helloworld: 0.03516
+  noise: 0.91797
+  unknown: 0.04688
+Peak: 944 | Mean (DC): 497
+--- Neural Network Results ---
+  helloworld: 0.06250
+  noise: 0.91406
+  unknown: 0.02344
+Peak: 720 | Mean (DC): 122
+--- Neural Network Results ---
+  helloworld: 0.79297
+  noise: 0.16406
+  unknown: 0.04297
+Peak: 880 | Mean (DC): -47
+--- Neural Network Results ---
+  helloworld: 0.21094
+  noise: 0.76953
+  unknown: 0.01953
+Peak: 4944 | Mean (DC): -156
+--- Neural Network Results ---
+  helloworld: 0.58203
+  noise: 0.41406
+  unknown: 0.00391
+Peak: 688 | Mean (DC): 19
+--- Neural Network Results ---
+  helloworld: 0.48828
+  noise: 0.48828
+  unknown: 0.01953
+Peak: 576 | Mean (DC): 28
+--- Neural Network Results ---
+  helloworld: 0.55859
+  noise: 0.32422
+  unknown: 0.11719
+Peak: 400 | Mean (DC): -79
+--- Neural Network Results ---
+  helloworld: 0.40234
+  noise: 0.52734
+  unknown: 0.07422
+Peak: 640 | Mean (DC): -18
+--- Neural Network Results ---
+  helloworld: 0.38281
+  noise: 0.11328
+  unknown: 0.50391
+Peak: 528 | Mean (DC): -96
+--- Neural Network Results ---
+  helloworld: 0.84375
+  noise: 0.15234
+  unknown: 0.00391
+Peak: 544 | Mean (DC): -28
+--- Neural Network Results ---
+  helloworld: 0.89844
+  noise: 0.10156
+  unknown: 0.00000
+Peak: 736 | Mean (DC): 19
+--- Neural Network Results ---
+  helloworld: 0.35547
+  noise: 0.28906
+  unknown: 0.35547
+Peak: 1248 | Mean (DC): -232
+--- Neural Network Results ---
+  helloworld: 0.53516
+  noise: 0.28906
+  unknown: 0.17969
+Peak: 1152 | Mean (DC): -315
+--- Neural Network Results ---
+  helloworld: 0.82031
+  noise: 0.13672
+  unknown: 0.03906
+Peak: 656 | Mean (DC): 237
+--- Neural Network Results ---
+  helloworld: 0.75781
+  noise: 0.23828
+  unknown: 0.00391
+Peak: 560 | Mean (DC): 79
+--- Neural Network Results ---
+  helloworld: 0.14844
+  noise: 0.83203
+  unknown: 0.01953
+Peak: 640 | Mean (DC): 115
+--- Neural Network Results ---
+  helloworld: 0.49219
+  noise: 0.45703
+  unknown: 0.05078
+Peak: 688 | Mean (DC): -161
+--- Neural Network Results ---
+  helloworld: 0.48047
+  noise: 0.51562
+  unknown: 0.00391
+Peak: 736 | Mean (DC): 84
+--- Neural Network Results ---
+  helloworld: 0.10547
+  noise: 0.88281
+  unknown: 0.01172
+Peak: 448 | Mean (DC): -17
+--- Neural Network Results ---
+  helloworld: 0.02734
+  noise: 0.97266
+  unknown: 0.00000
+Peak: 512 | Mean (DC): 87
+--- Neural Network Results ---
+  helloworld: 0.11719
+  noise: 0.86328
+  unknown: 0.01953
+Peak: 864 | Mean (DC): -309
+--- Neural Network Results ---
+  helloworld: 0.23828
+  noise: 0.75781
+  unknown: 0.00391
+Peak: 880 | Mean (DC): 134
+--- Neural Network Results ---
+  helloworld: 0.34766
+  noise: 0.64453
+  unknown: 0.00391
+Peak: 512 | Mean (DC): 159
+--- Neural Network Results ---
+  helloworld: 0.69531
+  noise: 0.28516
+  unknown: 0.01953
+Peak: 400 | Mean (DC): 45
+--- Neural Network Results ---
+  helloworld: 0.06250
+  noise: 0.93750
+  unknown: 0.00000
+Peak: 400 | Mean (DC): -26
+--- Neural Network Results ---
+  helloworld: 0.23438
+  noise: 0.75391
+  unknown: 0.00781
+Peak: 464 | Mean (DC): -128
+--- Neural Network Results ---
+  helloworld: 0.19531
+  noise: 0.71875
+  unknown: 0.08594
+Peak: 400 | Mean (DC): -44
+--- Neural Network Results ---
+  helloworld: 0.11719
+  noise: 0.85938
+  unknown: 0.02344
+Peak: 528 | Mean (DC): 46
+--- Neural Network Results ---
+  helloworld: 0.14844
+  noise: 0.67578
+  unknown: 0.17188
+Peak: 384 | Mean (DC): -43
+--- Neural Network Results ---
+  helloworld: 0.36328
+  noise: 0.62891
+  unknown: 0.00391
+Peak: 496 | Mean (DC): 10
+--- Neural Network Results ---
+  helloworld: 0.58984
+  noise: 0.39062
+  unknown: 0.01953
+Peak: 1664 | Mean (DC): -758
+--- Neural Network Results ---
+  helloworld: 0.03125
+  noise: 0.94531
+  unknown: 0.02344
+Peak: 688 | Mean (DC): 106
+--- Neural Network Results ---
+  helloworld: 0.05859
+  noise: 0.85156
+  unknown: 0.08984
+Peak: 752 | Mean (DC): 323
+--- Neural Network Results ---
+  helloworld: 0.26172
+  noise: 0.73438
+  unknown: 0.00391
+Peak: 1440 | Mean (DC): 92
+--- Neural Network Results ---
+  helloworld: 0.38672
+  noise: 0.35938
+  unknown: 0.25391
+Peak: 432 | Mean (DC): 94
+--- Neural Network Results ---
+  helloworld: 0.19531
+  noise: 0.35938
+  unknown: 0.44531
+Peak: 752 | Mean (DC): -21
+--- Neural Network Results ---
+  helloworld: 0.36719
+  noise: 0.63281
+  unknown: 0.00391
+Peak: 416 | Mean (DC): -12
+--- Neural Network Results ---
+  helloworld: 0.12109
+  noise: 0.77344
+  unknown: 0.10547
+Peak: 704 | Mean (DC): 22
+--- Neural Network Results ---
+  helloworld: 0.60156
+  noise: 0.39844
+  unknown: 0.00391
+Peak: 832 | Mean (DC): -271
+--- Neural Network Results ---
+  helloworld: 0.19922
+  noise: 0.78906
+  unknown: 0.00781
+Peak: 2016 | Mean (DC): -276
+--- Neural Network Results ---
+  helloworld: 0.00000
+  noise: 0.00000
+  unknown: 0.99609
+Peak: 704 | Mean (DC): 106
+--- Neural Network Results ---
+  helloworld: 0.11328
+  noise: 0.87109
+  unknown: 0.01953
+Peak: 672 | Mean (DC): 170
+--- Neural Network Results ---
+  helloworld: 0.06641
+  noise: 0.91797
+  unknown: 0.01562
+Peak: 544 | Mean (DC): 32
+--- Neural Network Results ---
+  helloworld: 0.07422
+  noise: 0.92578
+  unknown: 0.00000
+Peak: 912 | Mean (DC): -43
+--- Neural Network Results ---
+  helloworld: 0.32031
+  noise: 0.64062
+  unknown: 0.03906
+Peak: 528 | Mean (DC): 60
+--- Neural Network Results ---
+  helloworld: 0.80469
+  noise: 0.19141
+  unknown: 0.00391
+Peak: 608 | Mean (DC): -147
+--- Neural Network Results ---
+  helloworld: 0.08203
+  noise: 0.90625
+  unknown: 0.01172
+Peak: 560 | Mean (DC): -105
+--- Neural Network Results ---
+  helloworld: 0.18750
+  noise: 0.79688
+  unknown: 0.01562
+Peak: 1088 | Mean (DC): -29
+--- Neural Network Results ---
+  helloworld: 0.07812
+  noise: 0.91406
+  unknown: 0.00781
+Peak: 496 | Mean (DC): -31
+--- Neural Network Results ---
+  helloworld: 0.26172
+  noise: 0.73438
+  unknown: 0.00000
+Peak: 608 | Mean (DC): 64
+--- Neural Network Results ---
+  helloworld: 0.05078
+  noise: 0.89062
+  unknown: 0.05859
+Peak: 512 | Mean (DC): -42
+--- Neural Network Results ---
+  helloworld: 0.11328
+  noise: 0.87109
+  unknown: 0.01953
+Peak: 688 | Mean (DC): -115
+--- Neural Network Results ---
+  helloworld: 0.49219
+  noise: 0.49219
+  unknown: 0.01562
+Peak: 640 | Mean (DC): 77
+Starting TinyML Audio Pipeline (Edge Impulse). Hold DOWN to exit.
+Peak: 4486 | Mean (DC): -6768
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.10938
+  noise: 0.86328
+  unknown: 0.02734
+Peak: 1389 | Mean (DC): -1870
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.33203
+  noise: 0.66016
+  unknown: 0.00391
+Peak: 462 | Mean (DC): -719
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.39844
+  noise: 0.59766
+  unknown: 0.00391
+Peak: 537 | Mean (DC): -541
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.16016
+  noise: 0.83594
+  unknown: 0.00391
+Peak: 676 | Mean (DC): -545
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.02734
+  noise: 0.97266
+  unknown: 0.00000
+Peak: 553 | Mean (DC): -237
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.36328
+  noise: 0.63281
+  unknown: 0.00391
+Peak: 1532 | Mean (DC): -585
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.64062
+  noise: 0.18750
+  unknown: 0.17578
+Peak: 1132 | Mean (DC): -734
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.75000
+  noise: 0.01953
+  unknown: 0.23438
+Peak: 726 | Mean (DC): 513
+Timing: DSP 156 ms, Classification 36 ms
+--- Neural Network Results ---
+  helloworld: 0.46484
+  noise: 0.53125
+  unknown: 0.00391
+Peak: 4236 | Mean (DC): -948
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.34766
+  noise: 0.60156
+  unknown: 0.05078
+Peak: 2722 | Mean (DC): -330
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.42188
+  noise: 0.51953
+  unknown: 0.05859
+Peak: 5930 | Mean (DC): -121
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.24609
+  noise: 0.15234
+  unknown: 0.60156
+Peak: 9206 | Mean (DC): 40
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.92969
+  noise: 0.02734
+  unknown: 0.04297
+Peak: 4231 | Mean (DC): -890
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.96875
+  noise: 0.03125
+  unknown: 0.00000
+Peak: 1501 | Mean (DC): 1303
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.19922
+  noise: 0.78906
+  unknown: 0.01172
+Peak: 963 | Mean (DC): -307
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.18750
+  noise: 0.78906
+  unknown: 0.02734
+Peak: 1045 | Mean (DC): 302
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.50000
+  noise: 0.37891
+  unknown: 0.11719
+Peak: 885 | Mean (DC): 148
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.17578
+  noise: 0.79297
+  unknown: 0.03125
+Peak: 6973 | Mean (DC): -178
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.98438
+  noise: 0.01172
+  unknown: 0.00391
+Peak: 4222 | Mean (DC): -2886
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.37500
+  noise: 0.60938
+  unknown: 0.01562
+Peak: 1655 | Mean (DC): 1080
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.31250
+  noise: 0.66797
+  unknown: 0.01953
+Peak: 1242 | Mean (DC): 2423
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.87891
+  noise: 0.12109
+  unknown: 0.00000
+Peak: 2872 | Mean (DC): -1069
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.05078
+  noise: 0.89453
+  unknown: 0.05469
+Peak: 3223 | Mean (DC): -2109
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.35156
+  noise: 0.57031
+  unknown: 0.07812
+Peak: 721 | Mean (DC): 476
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.45703
+  noise: 0.52344
+  unknown: 0.01953
+Peak: 1601 | Mean (DC): 50
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.61328
+  noise: 0.37891
+  unknown: 0.00781
+Peak: 3920 | Mean (DC): -1909
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.07812
+  noise: 0.87891
+  unknown: 0.03906
+Peak: 1967 | Mean (DC): 2038
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.61328
+  noise: 0.37891
+  unknown: 0.01172
+Peak: 5607 | Mean (DC): -2011
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.98047
+  noise: 0.00391
+  unknown: 0.01562
+Peak: 1671 | Mean (DC): 1742
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.28516
+  noise: 0.60547
+  unknown: 0.10938
+Peak: 6493 | Mean (DC): 903
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.61328
+  noise: 0.33203
+  unknown: 0.05469
+Peak: 686 | Mean (DC): 1538
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.12109
+  noise: 0.87500
+  unknown: 0.00391
+Peak: 561 | Mean (DC): 552
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.16406
+  noise: 0.79688
+  unknown: 0.03516
+Peak: 681 | Mean (DC): 30
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.08203
+  noise: 0.91797
+  unknown: 0.00000
+Peak: 827 | Mean (DC): -245
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.08203
+  noise: 0.83203
+  unknown: 0.08594
+Peak: 573 | Mean (DC): -38
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.10156
+  noise: 0.80469
+  unknown: 0.08984
+Peak: 3768 | Mean (DC): -404
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.30859
+  noise: 0.43750
+  unknown: 0.25391
+Peak: 506 | Mean (DC): -67
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.05859
+  noise: 0.92188
+  unknown: 0.01953
+Peak: 624 | Mean (DC): 225
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.16016
+  noise: 0.83594
+  unknown: 0.00391
+Peak: 850 | Mean (DC): -82
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.94922
+  noise: 0.04688
+  unknown: 0.00391
+Peak: 1693 | Mean (DC): -15
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.57031
+  noise: 0.25000
+  unknown: 0.17969
+Peak: 2144 | Mean (DC): 44
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.85938
+  noise: 0.05078
+  unknown: 0.08984
+Peak: 631 | Mean (DC): -140
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.28906
+  noise: 0.70703
+  unknown: 0.00000
+Peak: 561 | Mean (DC): -15
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.06641
+  noise: 0.80469
+  unknown: 0.12500
+Peak: 13537 | Mean (DC): -519
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.04297
+  noise: 0.79297
+  unknown: 0.16406
+Peak: 1304 | Mean (DC): -915
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.42578
+  noise: 0.56250
+  unknown: 0.01172
+Peak: 882 | Mean (DC): 361
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.10547
+  noise: 0.88672
+  unknown: 0.00781
+Peak: 4334 | Mean (DC): 502
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.14453
+  noise: 0.81250
+  unknown: 0.04297
+Peak: 647 | Mean (DC): 61
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.17969
+  noise: 0.80859
+  unknown: 0.01562
+Peak: 696 | Mean (DC): 3
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.15234
+  noise: 0.05078
+  unknown: 0.79688
+Peak: 921 | Mean (DC): -23
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.60156
+  noise: 0.37109
+  unknown: 0.02734
+Peak: 409 | Mean (DC): -17
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.00781
+  noise: 0.94531
+  unknown: 0.04688
+Peak: 657 | Mean (DC): -146
+Timing: DSP 155 ms, Classification 36 ms
+--- Neural Network Results ---
+  helloworld: 0.03906
+  noise: 0.96094
+  unknown: 0.00000
+Peak: 788 | Mean (DC): -44
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.14062
+  noise: 0.83984
+  unknown: 0.01953
+Peak: 678 | Mean (DC): 1
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.21094
+  noise: 0.77734
+  unknown: 0.00781
+Peak: 658 | Mean (DC): -10
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.05469
+  noise: 0.92969
+  unknown: 0.01562
+Peak: 864 | Mean (DC): -211
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.05859
+  noise: 0.90234
+  unknown: 0.03906
+Peak: 990 | Mean (DC): -54
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.03125
+  noise: 0.10547
+  unknown: 0.86719
+Peak: 1333 | Mean (DC): -1060
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.46484
+  noise: 0.50000
+  unknown: 0.03516
+Peak: 890 | Mean (DC): 441
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.03906
+  noise: 0.88281
+  unknown: 0.08203
+Peak: 547 | Mean (DC): 423
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.66016
+  noise: 0.33203
+  unknown: 0.00781
+Peak: 23866 | Mean (DC): -63
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.52734
+  noise: 0.01172
+  unknown: 0.46094
+Peak: 1652 | Mean (DC): 28
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.50000
+  noise: 0.50000
+  unknown: 0.00000
+Peak: 1045 | Mean (DC): -180
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.08203
+  noise: 0.91016
+  unknown: 0.00781
+Peak: 766 | Mean (DC): 301
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.08203
+  noise: 0.91016
+  unknown: 0.00391
+Peak: 1112 | Mean (DC): -130
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.35156
+  noise: 0.60938
+  unknown: 0.03516
+Peak: 681 | Mean (DC): 213
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.10547
+  noise: 0.89062
+  unknown: 0.00391
+Peak: 742 | Mean (DC): 129
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.01953
+  noise: 0.97656
+  unknown: 0.00000
+Peak: 701 | Mean (DC): 102
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.25781
+  noise: 0.72266
+  unknown: 0.01953
+Peak: 540 | Mean (DC): -54
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.28906
+  noise: 0.70703
+  unknown: 0.00391
+Peak: 583 | Mean (DC): -225
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.24609
+  noise: 0.73438
+  unknown: 0.01953
+Peak: 578 | Mean (DC): 45
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.04297
+  noise: 0.94922
+  unknown: 0.00781
+Peak: 551 | Mean (DC): 11
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.01953
+  noise: 0.98047
+  unknown: 0.00000
+Peak: 639 | Mean (DC): -95
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.17969
+  noise: 0.81641
+  unknown: 0.00000
+Peak: 615 | Mean (DC): -77
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.17969
+  noise: 0.81641
+  unknown: 0.00000
+Peak: 511 | Mean (DC): 17
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.04297
+  noise: 0.95703
+  unknown: 0.00000
+Peak: 1280 | Mean (DC): -858
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.04688
+  noise: 0.95312
+  unknown: 0.00000
+Peak: 1057 | Mean (DC): 8
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.35547
+  noise: 0.61719
+  unknown: 0.02734
+Peak: 722 | Mean (DC): 411
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.01562
+  noise: 0.98047
+  unknown: 0.00391
+Peak: 639 | Mean (DC): 237
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.02344
+  noise: 0.86719
+  unknown: 0.10938
+Peak: 659 | Mean (DC): 36
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.07812
+  noise: 0.91797
+  unknown: 0.00391
+Peak: 540 | Mean (DC): 101
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.42188
+  noise: 0.55859
+  unknown: 0.01953
+Peak: 979 | Mean (DC): -106
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.08594
+  noise: 0.90234
+  unknown: 0.01172
+Peak: 7108 | Mean (DC): -698
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.14062
+  noise: 0.02734
+  unknown: 0.83203
+Peak: 2924 | Mean (DC): 170
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.00391
+  noise: 0.00000
+  unknown: 0.99609
+Peak: 458 | Mean (DC): 20
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.64844
+  noise: 0.34766
+  unknown: 0.00391
+Peak: 1451 | Mean (DC): -188
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.09766
+  noise: 0.82031
+  unknown: 0.07812
+Peak: 1395 | Mean (DC): 115
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.38281
+  noise: 0.61719
+  unknown: 0.00000
+Peak: 11890 | Mean (DC): -393
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.31250
+  noise: 0.17969
+  unknown: 0.50391
+Peak: 1816 | Mean (DC): 284
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.72656
+  noise: 0.26172
+  unknown: 0.01172
+Peak: 3428 | Mean (DC): -509
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.30859
+  noise: 0.61719
+  unknown: 0.07422
+Peak: 9081 | Mean (DC): -426
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.14062
+  noise: 0.54688
+  unknown: 0.31641
+Peak: 955 | Mean (DC): 639
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.33203
+  noise: 0.66016
+  unknown: 0.00781
+Peak: 1460 | Mean (DC): -479
+Timing: DSP 155 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.97656
+  noise: 0.01953
+  unknown: 0.00781
+Peak: 3971 | Mean (DC): 333
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
+  helloworld: 0.83984
+  noise: 0.13281
+  unknown: 0.02734
+Peak: 23040 | Mean (DC): -44
+Timing: DSP 156 ms, Classification 37 ms
+--- Neural Network Results ---
