@@ -3,8 +3,16 @@
 #include <string.h>
 
 const char * const cfg_keyword_names[CFG_NUM_KEYWORDS] = {
+    "0",
     "1",
-    "2"
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
 };
 
 static bool is_btn_pressed(GPIO_TypeDef *port, uint16_t pin) {
@@ -122,11 +130,3 @@ const KeywordTemplate_t *configuration_get_template(uint32_t index) {
     }
     return NULL;
 }
-
-// const KeywordFlashRecord_t *configuration_get_saved_keyword(void) {
-//     const KeywordFlashRecord_t *flash_rec = (const KeywordFlashRecord_t *)CFG_FLASH_START_ADDR;
-//     if (flash_rec->magic == CFG_FLASH_MAGIC && flash_rec->num_samples == CFG_RECORD_SAMPLES) {
-//         return flash_rec;
-//     }
-//     return NULL;
-// }

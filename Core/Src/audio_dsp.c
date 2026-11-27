@@ -2,6 +2,7 @@
 #include "arm_math.h"
 #include <math.h>
 #include <string.h>
+#include <stdio.h>
 
 #define PING_PONG_SIZE     (DSP_FRAME_SIZE * 2U)
 #define DSP_PI             3.14159265358979323846f
@@ -17,6 +18,8 @@ extern volatile bool dfsdm_full_ready;
 
 static int32_t dfsdm_buf[PING_PONG_SIZE];
 static int32_t dc_acc = 0;
+static uint32_t noise_floor = 0;
+static uint32_t last_energy_log_ms = 0;
 
 static arm_rfft_fast_instance_f32 fft_inst;
 static float hann_win[DSP_FRAME_SIZE];
@@ -53,8 +56,9 @@ void audio_dsp_init(void) {
     // init fft struct for fft
     arm_rfft_fast_init_f32(&fft_inst, DSP_FRAME_SIZE);
     
+    // initialization of hann_win array (bell curved, 0 at ends)
     for (uint32_t i = 0; i < DSP_FRAME_SIZE; i++) {
-        hann_win[i] = 0.5f * (1.0f - cosf(2.0f * DSP_PI * (float)i / (float)(DSP_FRAME_SIZE - 1U))); // initialization of hann_win array (bell curved, 0 at ends)
+        hann_win[i] = 0.5f * (1.0f - cosf(2.0f * DSP_PI * (float)i / (float)(DSP_FRAME_SIZE - 1U)));
     }
 }
 
@@ -93,6 +97,16 @@ static bool read_slice(float *pcm_float, uint32_t *out_avg_energy, GPIO_TypeDef 
 
     if (out_avg_energy != NULL) {
         *out_avg_energy = energy_sum / DSP_FRAME_SIZE;
+
+        # if DEBUG_MODE
+        uint32_t now = HAL_GetTick();
+        if (now - last_energy_log_ms >= 200U) {
+            last_energy_log_ms = now;
+            uint32_t start_thresh = (noise_floor * 2U) + 20U;
+            if (start_thresh < VAD_START_THRESH) start_thresh = VAD_START_THRESH;
+            printf("[VAD] energy_sum=%d | avg=%d | floor=%d | start_thresh=%d\r\n", energy_sum, *out_avg_energy, noise_floor,start_thresh);
+        }
+        # endif
     }
     return true;
 }
@@ -102,7 +116,9 @@ bool audio_mic_start(void) {
     dc_acc = 0;
     dfsdm_half_ready = false;
     dfsdm_full_ready = false;
+    last_energy_log_ms = HAL_GetTick();
 
+    // start DMA
     if (HAL_DFSDM_FilterRegularStart_DMA(&hdfsdm1_filter0, dfsdm_buf, PING_PONG_SIZE) != HAL_OK) {
         return false;
     }
@@ -111,6 +127,15 @@ bool audio_mic_start(void) {
     for (uint32_t i = 0; i < 4U; i++) {
         read_slice(NULL, NULL, NULL, 0);
     }
+
+    // Calibrate ambient noise floor over 8 slices (~256 ms)
+    uint32_t floor_sum = 0;
+    for (uint32_t i = 0; i < 8U; i++) {
+        uint32_t slice_energy = 0;
+        read_slice(NULL, &slice_energy, NULL, 0);
+        floor_sum += slice_energy;
+    }
+    noise_floor = floor_sum / 8U;
     return true;
 }
 
@@ -148,6 +173,10 @@ bool audio_capture_word(KeywordTemplate_t *out, GPIO_TypeDef *abort_port, uint16
 
     while (1) {
         uint32_t energy = 0;
+        uint32_t start_thresh = (noise_floor * 2U) + 20U;
+        if (start_thresh < VAD_START_THRESH) start_thresh = VAD_START_THRESH;
+        uint32_t end_thresh = noise_floor + (noise_floor / 2U) + 10U;
+        if (end_thresh < VAD_END_THRESH) end_thresh = VAD_END_THRESH;
 
         // Wait until voice crosses start threshold 
         // CPU in level 1 low power mode: no fft, just microphone recording (data into buffer), buffer cleanup, energy calculation
@@ -155,7 +184,14 @@ bool audio_capture_word(KeywordTemplate_t *out, GPIO_TypeDef *abort_port, uint16
             if (!read_slice(fft_in, &energy, abort_port, abort_pin)) {
                 return false;
             }
-        } while (energy < VAD_START_THRESH);
+            if (energy < start_thresh) {
+                noise_floor = (noise_floor * 15U + energy) / 16U;
+                start_thresh = (noise_floor * 2U) + 20U;
+                if (start_thresh < VAD_START_THRESH) start_thresh = VAD_START_THRESH;
+                end_thresh = noise_floor + (noise_floor / 2U) + 10U;
+                if (end_thresh < VAD_END_THRESH) end_thresh = VAD_END_THRESH;
+            }
+        } while (energy < start_thresh);
 
         // Capture active frames until silence returns or max length reached
         // enteres here if mic hear sound above threshold
@@ -168,7 +204,12 @@ bool audio_capture_word(KeywordTemplate_t *out, GPIO_TypeDef *abort_port, uint16
                 return false;
             }
             extract_bands(out->bands[frames++]);
-            silent = (energy < VAD_END_THRESH) ? (silent + 1U) : 0U;
+            silent = (energy < end_thresh) ? (silent + 1U) : 0U;
+        }
+
+        // If background noise suddenly rose and maxed out the buffer, adapt noise_floor up
+        if (frames == DSP_MAX_FRAMES && silent == 0U) {
+            noise_floor = (noise_floor + energy) / 2U;
         }
 
         // Trim trailing silent frames

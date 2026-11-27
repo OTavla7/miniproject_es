@@ -38,7 +38,7 @@ void run_mode_start(void) {
     }
 
 
-    printf("Run Mode: Listening (%u/%u keywords loaded)...\r\n", loaded_count, (unsigned int)CFG_NUM_KEYWORDS);
+    printf("Run Mode: Listening (%u/%d keywords loaded)...\r\n", loaded_count, CFG_NUM_KEYWORDS);
 
     // start microphone
     if (!audio_mic_start()) {
@@ -79,65 +79,3 @@ void run_mode_start(void) {
     audio_mic_stop();
     printf("Run Mode stopped.\r\n");
 }
-
-void load_samples(void){
-    
-}
-
-
-
-// void run_mode_print_saved_audio(void) {
-//     printf("\r\n=== RUN MODE: FLASH AUDIO CHECK ===\r\n");
-
-//     const KeywordFlashRecord_t *rec = configuration_get_saved_keyword();
-//     if (rec == NULL) {
-//         const uint32_t *raw_magic = (const uint32_t *)CFG_FLASH_START_ADDR;
-//         printf("No valid audio found in Flash at 0x%08lX (raw magic: 0x%08lX).\r\n",
-//                (unsigned long)CFG_FLASH_START_ADDR,
-//                (unsigned long)*raw_magic);
-//         printf("Hold UP + DOWN on reset to record a keyword in Config Mode.\r\n");
-//         return;
-//     }
-
-//     // 1. Print all struct header fields
-//     printf("Valid KeywordFlashRecord_t found at 0x%08lX (%u bytes)\r\n",
-//            (unsigned long)rec,
-//            (unsigned int)sizeof(KeywordFlashRecord_t));
-//     printf("  magic          : 0x%08lX\r\n", (unsigned long)rec->magic);
-//     printf("  sample_rate    : %lu Hz\r\n",   (unsigned long)rec->sample_rate);
-//     printf("  num_samples    : %lu (%.2f s)\r\n",
-//            (unsigned long)rec->num_samples,
-//            (float)rec->num_samples / (float)rec->sample_rate);
-//     printf("  peak_amplitude : %lu\r\n",      (unsigned long)rec->peak_amplitude);
-
-//     // 2. Compute quick waveform statistics directly from Flash
-//     int16_t min_val = 32767;
-//     int16_t max_val = -32768;
-//     int64_t sum = 0;
-//     uint64_t abs_sum = 0;
-
-//     for (uint32_t i = 0; i < rec->num_samples; i++) {
-//         int16_t s = rec->samples[i];
-//         if (s < min_val) min_val = s;
-//         if (s > max_val) max_val = s;
-//         sum += s;
-//         abs_sum += (uint64_t)((s < 0) ? -s : s);
-//     }
-
-//     int32_t mean_val = (int32_t)(sum / (int64_t)rec->num_samples);
-//     uint32_t avg_energy = (uint32_t)(abs_sum / rec->num_samples);
-
-//     printf("  waveform stats : min=%d, max=%d, mean=%ld, avg_abs=%lu\r\n",
-//            min_val, max_val, (long)mean_val, (unsigned long)avg_energy);
-
-//     printf("  first %u samples:", (unsigned int)RUN_MODE_PREVIEW_COUNT);
-//     for (uint32_t i = 0; i < RUN_MODE_PREVIEW_COUNT && i < rec->num_samples; i++) {
-//         if (i % 8U == 0U) {
-//             printf("\r\n    [%4lu]: ", (unsigned long)i);
-//         }
-//         printf("%6d ", rec->samples[i]);
-//     }
-//     printf("\r\n");
-    
-//     printf("===================================\r\n\r\n");
-// }
