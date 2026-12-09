@@ -19,7 +19,9 @@ extern volatile bool dfsdm_full_ready;
 static int32_t dfsdm_buf[PING_PONG_SIZE];
 static int32_t dc_acc = 0;
 static uint32_t noise_floor = 0;
+# if DEBUG_MODE
 static uint32_t last_energy_log_ms = 0;
+# endif
 
 static arm_rfft_fast_instance_f32 fft_inst;
 static float hann_win[DSP_FRAME_SIZE];
@@ -31,6 +33,16 @@ static float fft_mag[DSP_FRAME_SIZE / 2U];
 static const uint16_t band_edges[DSP_NUM_BANDS + 1] = {
     8, 11, 15, 20, 27, 36, 48, 64, 85, 114, 152, 203, 255
 };
+
+static uint32_t vad_start_thresh(void) {
+    uint32_t t = (noise_floor * 2U) + 20U;
+    return (t < VAD_START_THRESH) ? VAD_START_THRESH : t;
+}
+
+static uint32_t vad_end_thresh(void) {
+    uint32_t t = noise_floor + (noise_floor / 2U) + 10U;
+    return (t < VAD_END_THRESH) ? VAD_END_THRESH : t;
+}
 
 
 // Overrides the legacy CMSIS v4 assembly object inside libarm_cortexM4lf_math.a
@@ -63,13 +75,10 @@ void audio_dsp_init(void) {
 }
 
 // Wait for one 512-sample DMA slice, remove DC offset, return average amplitude
-static bool read_slice(float *pcm_float, uint32_t *out_avg_energy, GPIO_TypeDef *abort_port, uint16_t abort_pin) {
+static uint32_t read_slice(float *pcm_float) {
     uint32_t start = 0;
 
     while (1) {
-        if (abort_port != NULL && HAL_GPIO_ReadPin(abort_port, abort_pin) == GPIO_PIN_RESET) {
-            return false;
-        }
         if (dfsdm_half_ready) {
             dfsdm_half_ready = false;
             start = 0;
@@ -95,20 +104,16 @@ static bool read_slice(float *pcm_float, uint32_t *out_avg_energy, GPIO_TypeDef 
         energy_sum += (uint32_t)((centered < 0) ? -centered : centered);
     }
 
-    if (out_avg_energy != NULL) {
-        *out_avg_energy = energy_sum / DSP_FRAME_SIZE;
-
-        # if DEBUG_MODE
-        uint32_t now = HAL_GetTick();
-        if (now - last_energy_log_ms >= 200U) {
-            last_energy_log_ms = now;
-            uint32_t start_thresh = (noise_floor * 2U) + 20U;
-            if (start_thresh < VAD_START_THRESH) start_thresh = VAD_START_THRESH;
-            printf("[VAD] energy_sum=%d | avg=%d | floor=%d | start_thresh=%d\r\n", energy_sum, *out_avg_energy, noise_floor,start_thresh);
-        }
-        # endif
+    # if DEBUG_MODE
+    if (HAL_GetTick() - last_energy_log_ms >= 200U) {
+        last_energy_log_ms = HAL_GetTick();
+        printf("[VAD] energy_sum=%d | avg=%d | floor=%d | start_thresh=%d\r\n", energy_sum, energy_sum / DSP_FRAME_SIZE, noise_floor, vad_start_thresh());
     }
-    return true;
+    # endif
+
+    run_mode_timer_update();
+
+    return energy_sum / DSP_FRAME_SIZE;
 }
 
 // start microphone
@@ -116,26 +121,26 @@ bool audio_mic_start(void) {
     dc_acc = 0;
     dfsdm_half_ready = false;
     dfsdm_full_ready = false;
+    # if DEBUG_MODE
     last_energy_log_ms = HAL_GetTick();
+    # endif
 
-    // start DMA
+    // start DMA: Mic periferal directly to memory
     if (HAL_DFSDM_FilterRegularStart_DMA(&hdfsdm1_filter0, dfsdm_buf, PING_PONG_SIZE) != HAL_OK) {
         return false;
     }
 
     // Discard first 4 slices (~128 ms) so mic startup pop & DC tracker settle
     for (uint32_t i = 0; i < 4U; i++) {
-        read_slice(NULL, NULL, NULL, 0);
+        read_slice(NULL);
     }
 
     // Calibrate ambient noise floor over 8 slices (~256 ms)
-    uint32_t floor_sum = 0;
+    noise_floor = 0;
     for (uint32_t i = 0; i < 8U; i++) {
-        uint32_t slice_energy = 0;
-        read_slice(NULL, &slice_energy, NULL, 0);
-        floor_sum += slice_energy;
+        noise_floor += read_slice(NULL);
     }
-    noise_floor = floor_sum / 8U;
+    noise_floor /= 8U;
     return true;
 }
 
@@ -168,30 +173,17 @@ static void extract_bands(float out_bands[DSP_NUM_BANDS]) {
     }
 }
 
-bool audio_capture_word(KeywordTemplate_t *out, GPIO_TypeDef *abort_port, uint16_t abort_pin) {
+bool audio_capture_word(KeywordTemplate_t *out) {
     memset(out, 0, sizeof(KeywordTemplate_t)); // reset out
 
     while (1) {
         uint32_t energy = 0;
-        uint32_t start_thresh = (noise_floor * 2U) + 20U;
-        if (start_thresh < VAD_START_THRESH) start_thresh = VAD_START_THRESH;
-        uint32_t end_thresh = noise_floor + (noise_floor / 2U) + 10U;
-        if (end_thresh < VAD_END_THRESH) end_thresh = VAD_END_THRESH;
 
         // Wait until voice crosses start threshold 
         // CPU in level 1 low power mode: no fft, just microphone recording (data into buffer), buffer cleanup, energy calculation
-        do {
-            if (!read_slice(fft_in, &energy, abort_port, abort_pin)) {
-                return false;
-            }
-            if (energy < start_thresh) {
-                noise_floor = (noise_floor * 15U + energy) / 16U;
-                start_thresh = (noise_floor * 2U) + 20U;
-                if (start_thresh < VAD_START_THRESH) start_thresh = VAD_START_THRESH;
-                end_thresh = noise_floor + (noise_floor / 2U) + 10U;
-                if (end_thresh < VAD_END_THRESH) end_thresh = VAD_END_THRESH;
-            }
-        } while (energy < start_thresh);
+        while ((energy = read_slice(fft_in)) < vad_start_thresh()) {
+            noise_floor = (noise_floor * 15U + energy) / 16U;
+        }
 
         // Capture active frames until silence returns or max length reached
         // enteres here if mic hear sound above threshold
@@ -200,11 +192,9 @@ bool audio_capture_word(KeywordTemplate_t *out, GPIO_TypeDef *abort_port, uint16
         extract_bands(out->bands[frames++]);
 
         while (frames < DSP_MAX_FRAMES && silent < VAD_SILENCE_FRAMES) {
-            if (!read_slice(fft_in, &energy, abort_port, abort_pin)) {
-                return false;
-            }
+            energy = read_slice(fft_in);
             extract_bands(out->bands[frames++]);
-            silent = (energy < end_thresh) ? (silent + 1U) : 0U;
+            silent = (energy < vad_end_thresh()) ? (silent + 1U) : 0U;
         }
 
         // If background noise suddenly rose and maxed out the buffer, adapt noise_floor up
