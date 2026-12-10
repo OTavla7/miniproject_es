@@ -4,7 +4,7 @@
 #include <string.h>
 #include <stdio.h>
 
-#define PING_PONG_SIZE     (DSP_FRAME_SIZE * 2U)
+#define LOOP_AROUND_SIZE     (DSP_FRAME_SIZE * 2U)
 #define DSP_PI             3.14159265358979323846f
 
 // --- TUNING KNOBS ---
@@ -16,7 +16,7 @@
 extern volatile bool dfsdm_half_ready;
 extern volatile bool dfsdm_full_ready;
 
-static int32_t dfsdm_buf[PING_PONG_SIZE];
+static int32_t dfsdm_buf[LOOP_AROUND_SIZE];     // buffer to hold 2 frames: first half has 1 frame and second another using loop around
 static int32_t dc_acc = 0;
 static uint32_t noise_floor = 0;
 # if DEBUG_MODE
@@ -111,7 +111,7 @@ static uint32_t read_slice(float *pcm_float) {
     }
     # endif
 
-    run_mode_timer_update();
+    run_mode_timer_update();    // check sysTick/timer every 32ms
 
     return energy_sum / DSP_FRAME_SIZE;
 }
@@ -126,7 +126,7 @@ bool audio_mic_start(void) {
     # endif
 
     // start DMA: Mic periferal directly to memory
-    if (HAL_DFSDM_FilterRegularStart_DMA(&hdfsdm1_filter0, dfsdm_buf, PING_PONG_SIZE) != HAL_OK) {
+    if (HAL_DFSDM_FilterRegularStart_DMA(&hdfsdm1_filter0, dfsdm_buf, LOOP_AROUND_SIZE) != HAL_OK) {
         return false;
     }
 
@@ -144,7 +144,7 @@ bool audio_mic_start(void) {
     return true;
 }
 
-// stop microphone
+// stop DMA/Mic connection
 void audio_mic_stop(void) {
     HAL_DFSDM_FilterRegularStop_DMA(&hdfsdm1_filter0);
 }
