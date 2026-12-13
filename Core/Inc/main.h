@@ -9,7 +9,7 @@
 /* Define to prevent recursive inclusion -------------------------------------*/
 #ifndef __MAIN_H
 #define __MAIN_H
-#define DEBUG_MODE 0
+#define DEBUG_MODE 1
 
 #ifdef __cplusplus
 extern "C" {
