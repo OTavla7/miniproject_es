@@ -8,24 +8,18 @@
 #define DSP_PI               3.14159265358979323846f
 
 // --- TUNING KNOBS ---
-#define VAD_CALIB_FRAMES     32U   // 32 * 32 ms = ~1 s startup noise calibration
-#define VAD_START_MULT       3U    // Start threshold = noise_floor * 3 + 25
-#define VAD_START_MARGIN     25U
-#define VAD_START_MIN        50U   // Minimum start threshold in a very quiet room
-#define VAD_END_MULT         2U    // End threshold = noise_floor * 2 + 10
-#define VAD_END_MARGIN       10U
-#define VAD_END_MIN          25U   // Minimum end threshold in a very quiet room
-#define VAD_SILENCE_FRAMES   7U    // ~224 ms of silence ends the word
-#define MIN_WORD_FRAMES      4U    // Ignore brief clicks/taps (< 128 ms)
-#define MIC_STARTUP          48U   // 16 frames of discarded audio data
+#define VAD_START_THRESH     90U    // Minimum avg |sample| to trigger word capture
+#define VAD_END_THRESH       35U    // Minimum avg |sample| below which counts as silence
+#define VAD_MAX_NOISE_FLOOR  400U   // Hard cap so start_thresh never runs away
+#define VAD_SILENCE_FRAMES   7U     // ~224 ms of silence ends the word
+#define MIN_WORD_FRAMES      4U     // Ignore brief clicks/taps (< 128 ms)
 
 extern volatile bool dfsdm_half_ready;
 extern volatile bool dfsdm_full_ready;
 
 static int32_t dfsdm_buf[LOOP_AROUND_SIZE];     // buffer to hold 2 frames: first half has 1 frame and second another using loop around
 static int32_t dc_acc = 0;
-static uint32_t vad_start_thresh = 90U;
-static uint32_t vad_end_thresh = 35U;
+static uint32_t noise_floor = 0;
 #if DEBUG_MODE
 static uint32_t last_energy_log_ms = 0;
 #endif
@@ -40,6 +34,18 @@ static float fft_mag[DSP_FRAME_SIZE / 2U];
 static const uint16_t band_edges[DSP_NUM_BANDS + 1] = {
     8, 11, 15, 20, 27, 36, 48, 64, 85, 114, 152, 203, 255
 };
+
+// function for start_threshold (start capturing word over dynamic limit)
+static uint32_t vad_start_thresh(void) {
+    uint32_t t = (noise_floor * 2U) + 20U;
+    return (t < VAD_START_THRESH) ? VAD_START_THRESH : t;
+}
+
+// function for end_threshold (stop capturing word under dynamic limit)
+static uint32_t vad_end_thresh(void) {
+    uint32_t t = noise_floor + (noise_floor / 2U) + 10U;
+    return (t < VAD_END_THRESH) ? VAD_END_THRESH : t;
+}
 
 
 void audio_dsp_init(void) {
@@ -85,11 +91,7 @@ static uint32_t read_slice(float *pcm_float) {
 #if DEBUG_MODE
     if (HAL_GetTick() - last_energy_log_ms >= 200U) {
         last_energy_log_ms = HAL_GetTick();
-        printf("[VAD] energy_sum=%lu | avg=%lu | start_thresh=%lu | end_thresh=%lu\r\n",
-               (unsigned long)energy_sum,
-               (unsigned long)(energy_sum / DSP_FRAME_SIZE),
-               (unsigned long)vad_start_thresh,
-               (unsigned long)vad_end_thresh);
+        printf("[VAD] energy_sum=%lu | avg=%lu | floor=%lu | start_thresh=%lu\r\n", (unsigned long)energy_sum, (unsigned long)(energy_sum / DSP_FRAME_SIZE), (unsigned long)noise_floor, (unsigned long)vad_start_thresh());
     }
 #endif
 
@@ -98,7 +100,7 @@ static uint32_t read_slice(float *pcm_float) {
     return energy_sum / DSP_FRAME_SIZE;
 }
 
-// start microphone and calibrate dynamic VAD thresholds (~1 s)
+// start microphone
 bool audio_mic_start(void) {
     dc_acc = 0;
     dfsdm_half_ready = false;
@@ -112,31 +114,20 @@ bool audio_mic_start(void) {
         return false;
     }
 
-    // Discard first MIC_STARTUP slices so mic startup pop & DC tracker settle
-    for (uint32_t i = 0; i < MIC_STARTUP; i++) {
+    // Discard first 6 slices (~192 ms) so mic startup pop & DC tracker settle
+    for (uint32_t i = 0; i < 6U; i++) {
         read_slice(NULL);
     }
 
-    // Measure room noise floor over 32 frames (~1 s)
-    uint32_t noise_sum = 0;
-    for (uint32_t i = 0; i < VAD_CALIB_FRAMES; i++) {
-        noise_sum += read_slice(NULL);
+    // Calibrate ambient noise floor over 8 slices (~256 ms)
+    noise_floor = 0;
+    for (uint32_t i = 0; i < 8U; i++) {
+        noise_floor += read_slice(NULL);
     }
-    uint32_t noise_floor = noise_sum / VAD_CALIB_FRAMES;
-
-    vad_start_thresh = (noise_floor * VAD_START_MULT) + VAD_START_MARGIN;
-    vad_end_thresh   = (noise_floor * VAD_END_MULT) + VAD_END_MARGIN;
-
-    if (vad_start_thresh < VAD_START_MIN) {
-        vad_start_thresh = VAD_START_MIN;
+    noise_floor /= 8U;
+    if (noise_floor > VAD_MAX_NOISE_FLOOR) {
+        noise_floor = VAD_MAX_NOISE_FLOOR;
     }
-    if (vad_end_thresh < VAD_END_MIN) {
-        vad_end_thresh = VAD_END_MIN;
-    }
-
-#if DEBUG_MODE
-    printf("[VAD] Calibrated: noise_floor=%lu | start_thresh=%lu | end_thresh=%lu\r\n", (unsigned long)noise_floor, (unsigned long)vad_start_thresh, (unsigned long)vad_end_thresh);
-#endif
 
     return true;
 }
@@ -182,9 +173,14 @@ bool audio_capture_word(KeywordTemplate_t *out) {
     while (1) {
         uint32_t energy = 0;
 
-        // Wait until voice crosses dynamic start threshold
+        // Wait until voice crosses start threshold
         // CPU in sleep mode: no fft, just microphone recording and DMA putting data into dfsdm_buf (memory)
-        while ((energy = read_slice(fft_in)) < vad_start_thresh) {}
+        while ((energy = read_slice(fft_in)) < vad_start_thresh()) {
+            noise_floor = (noise_floor * 15U + energy) / 16U;
+            if (noise_floor > VAD_MAX_NOISE_FLOOR) {
+                noise_floor = VAD_MAX_NOISE_FLOOR;
+            }
+        }
 
         // Capture active frames until silence returns or max length reached
         // enters here if mic hears sound above threshold
@@ -195,7 +191,7 @@ bool audio_capture_word(KeywordTemplate_t *out) {
         while (frames < DSP_MAX_FRAMES && silent < VAD_SILENCE_FRAMES) {
             energy = read_slice(fft_in);
             extract_bands(out->bands[frames++]);
-            silent = (energy < vad_end_thresh) ? (silent + 1U) : 0U;
+            silent = (energy < vad_end_thresh()) ? (silent + 1U) : 0U;
         }
 
         // Trim trailing silent frames
