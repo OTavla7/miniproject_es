@@ -8,7 +8,7 @@
 #define DSP_PI             3.14159265358979323846f
 
 // --- TUNING KNOBS ---
-#define VAD_START_THRESH   60U    // Avg |sample| to trigger word capture
+#define VAD_START_THRESH   90U    // Avg |sample| to trigger word capture
 #define VAD_END_THRESH     35U    // Avg |sample| below which counts as silence
 #define VAD_SILENCE_FRAMES 7U     // ~224 ms of silence ends the word
 #define MIN_WORD_FRAMES    4U     // Ignore brief clicks/taps (< 128 ms)
@@ -18,7 +18,6 @@ extern volatile bool dfsdm_full_ready;
 
 static int32_t dfsdm_buf[LOOP_AROUND_SIZE];     // buffer to hold 2 frames: first half has 1 frame and second another using loop around
 static int32_t dc_acc = 0;
-static uint32_t noise_floor = 0;
 # if DEBUG_MODE
 static uint32_t last_energy_log_ms = 0;
 # endif
@@ -33,35 +32,6 @@ static float fft_mag[DSP_FRAME_SIZE / 2U];
 static const uint16_t band_edges[DSP_NUM_BANDS + 1] = {
     8, 11, 15, 20, 27, 36, 48, 64, 85, 114, 152, 203, 255
 };
-
-static uint32_t vad_start_thresh(void) {
-    uint32_t t = (noise_floor * 2U) + 20U;
-    return (t < VAD_START_THRESH) ? VAD_START_THRESH : t;
-}
-
-static uint32_t vad_end_thresh(void) {
-    uint32_t t = noise_floor + (noise_floor / 2U) + 10U;
-    return (t < VAD_END_THRESH) ? VAD_END_THRESH : t;
-}
-
-
-// Overrides the legacy CMSIS v4 assembly object inside libarm_cortexM4lf_math.a
-// so GCC 14.3.1 links cleanly with Thumb metadata.
-void arm_bitreversal_32(uint32_t *pSrc, const uint16_t bitRevLen, const uint16_t *pBitRevTab) {
-    for (uint32_t i = 0; i < bitRevLen; i += 2U) {
-        uint32_t a = pBitRevTab[i] >> 2;
-        uint32_t b = pBitRevTab[i + 1U] >> 2;
-
-        uint32_t tmp = pSrc[a];
-        pSrc[a] = pSrc[b];
-        pSrc[b] = tmp;
-
-        tmp = pSrc[a + 1U];
-        pSrc[a + 1U] = pSrc[b + 1U];
-        pSrc[b + 1U] = tmp;
-    }
-}
-
 
 
 void audio_dsp_init(void) {
@@ -94,12 +64,12 @@ static uint32_t read_slice(float *pcm_float) {
 
     uint32_t energy_sum = 0;
     for (uint32_t i = 0; i < DSP_FRAME_SIZE; i++) {
-        int32_t raw = dfsdm_buf[start + i] >> 8; // discard channel index
-        dc_acc += raw - (dc_acc >> 10); // adjust DC offset tracker (baseline magnitude of environment)
-        int32_t centered = raw - (dc_acc >> 10); // adjusted value from microphone
+        int32_t raw = dfsdm_buf[start + i] >> 8;    // discard channel index 8 bits
+        dc_acc += raw - (dc_acc >> 10);             // adjust DC offset tracker (baseline magnitude of environment)
+        int32_t centered = raw - (dc_acc >> 10);    // adjusted value from microphone
 
         if (pcm_float != NULL) {
-            pcm_float[i] = (float)centered * hann_win[i]; // converts slice into bell shaped window with function: 0.5(1-cos(2pix/511))
+            pcm_float[i] = (float)centered * hann_win[i]; // converts slice into bell shaped window
         }
         energy_sum += (uint32_t)((centered < 0) ? -centered : centered);
     }
@@ -107,7 +77,7 @@ static uint32_t read_slice(float *pcm_float) {
     # if DEBUG_MODE
     if (HAL_GetTick() - last_energy_log_ms >= 200U) {
         last_energy_log_ms = HAL_GetTick();
-        printf("[VAD] energy_sum=%d | avg=%d | floor=%d | start_thresh=%d\r\n", energy_sum, energy_sum / DSP_FRAME_SIZE, noise_floor, vad_start_thresh());
+        printf("[VAD] energy_sum=%d | avg=%d | start_thresh=%d\r\n", energy_sum, energy_sum / DSP_FRAME_SIZE, VAD_START_THRESH);
     }
     # endif
 
@@ -135,12 +105,6 @@ bool audio_mic_start(void) {
         read_slice(NULL);
     }
 
-    // Calibrate ambient noise floor over 8 slices (~256 ms)
-    noise_floor = 0;
-    for (uint32_t i = 0; i < 8U; i++) {
-        noise_floor += read_slice(NULL);
-    }
-    noise_floor /= 8U;
     return true;
 }
 
@@ -153,16 +117,22 @@ void audio_mic_stop(void) {
 static void extract_bands(float out_bands[DSP_NUM_BANDS]) {
     // do fft on fft_in to get frequencies/magnitude into fft_out
     // fft_in is rubish afterwards
+    // compute forward rfft (lab)
     arm_rfft_fast_f32(&fft_inst, fft_in, fft_out, 0);
+    
     // discard phase of frequencies
+    // compute magnitude in-place (lab)
     arm_cmplx_mag_f32(fft_out, fft_mag, DSP_FRAME_SIZE / 2U);
 
+    // loops: DSP_NUM_BANDS * sizeof(fft_mag) = 12 * 256
     float mean = 0.0f;
     for (uint32_t b = 0; b < DSP_NUM_BANDS; b++) {
         float sum = 0.0f;
         for (uint32_t k = band_edges[b]; k < band_edges[b + 1]; k++) {
             sum += fft_mag[k];
         }
+        // compute log scale of sum for better DTW difference calc
+        // + 1 because logf:(0,inf) -> RR
         out_bands[b] = logf(1.0f + sum);
         mean += out_bands[b];
     }
@@ -180,10 +150,8 @@ bool audio_capture_word(KeywordTemplate_t *out) {
         uint32_t energy = 0;
 
         // Wait until voice crosses start threshold 
-        // CPU in level 1 low power mode: no fft, just microphone recording (data into buffer), buffer cleanup, energy calculation
-        while ((energy = read_slice(fft_in)) < vad_start_thresh()) {
-            noise_floor = (noise_floor * 15U + energy) / 16U;
-        }
+        // CPU in sleep mode: no fft, just microphone recording and DMA putting data into dfsdm_buf (memory)
+        while ((energy = read_slice(fft_in)) < VAD_START_THRESH){}
 
         // Capture active frames until silence returns or max length reached
         // enteres here if mic hear sound above threshold
@@ -194,12 +162,7 @@ bool audio_capture_word(KeywordTemplate_t *out) {
         while (frames < DSP_MAX_FRAMES && silent < VAD_SILENCE_FRAMES) {
             energy = read_slice(fft_in);
             extract_bands(out->bands[frames++]);
-            silent = (energy < vad_end_thresh()) ? (silent + 1U) : 0U;
-        }
-
-        // If background noise suddenly rose and maxed out the buffer, adapt noise_floor up
-        if (frames == DSP_MAX_FRAMES && silent == 0U) {
-            noise_floor = (noise_floor + energy) / 2U;
+            silent = (energy < VAD_END_THRESH) ? (silent + 1U) : 0U;
         }
 
         // Trim trailing silent frames
@@ -207,15 +170,19 @@ bool audio_capture_word(KeywordTemplate_t *out) {
             frames -= silent;
         }
 
+        // Too short (e.g., desk tap) -> ignore and keep waiting
         if (frames >= MIN_WORD_FRAMES) {
             out->magic = DSP_TEMPLATE_MAGIC;
             out->num_frames = frames;
             return true;
         }
-        // Too short (e.g., desk tap) -> ignore and keep waiting
     }
 }
 
+
+// DTW algorithm
+// find cheapest path from (0,0) to (a->num_frames, b->num_frames)
+// single frames can be stretched if needed
 float audio_compare_templates(const KeywordTemplate_t *a, const KeywordTemplate_t *b) {
     float prev[DSP_MAX_FRAMES + 1];
     float curr[DSP_MAX_FRAMES + 1];
@@ -228,15 +195,16 @@ float audio_compare_templates(const KeywordTemplate_t *a, const KeywordTemplate_
         for (uint32_t j = 1; j <= b->num_frames; j++) {
             float dist = 0.0f;
             for (uint32_t k = 0; k < DSP_NUM_BANDS; k++) {
-                dist += fabsf(a->bands[i - 1][k] - b->bands[j - 1][k]);
+                dist += fabsf(a->bands[i - 1][k] - b->bands[j - 1][k]);     // absolute value of a - b (difference); faster than conditional branch since ARM CM4F has VABS.F32 instruction
             }
             float best = prev[j];
             if (curr[j - 1] < best) best = curr[j - 1];
             if (prev[j - 1] < best) best = prev[j - 1];
             curr[j] = dist + best;
         }
-        memcpy(prev, curr, sizeof(prev));
+        memcpy(prev, curr, sizeof(prev));   // prev = curr; fast since sizeof(prev) = 64bit: LDRD instruction used (1 cycle) (-O3 compiler)
     }
 
-    return prev[b->num_frames] / (float)(a->num_frames + b->num_frames);
+    float total_frams = (a->num_frames + b->num_frames);
+    return prev[b->num_frames] / total_frams;   // calc avg abs diff over all frames: avg cost of path
 }

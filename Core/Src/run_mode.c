@@ -201,7 +201,7 @@ void run_mode_start(void) {
 
         if (best_idx >= 0 && best_score < DTW_MATCH_THRESH) {
             printf(" ==> MATCH: %s (%.2f)\r\n", cfg_keyword_names[best_idx], best_score);
-            HAL_GPIO_TogglePin(LED_1_GPIO_Port, LED_1_Pin);
+            // HAL_GPIO_TogglePin(LED_1_GPIO_Port, LED_1_Pin);
             handle_matched_word(cfg_keyword_names[best_idx]); // new
         } else {
             printf(" ==> NO MATCH\r\n");
