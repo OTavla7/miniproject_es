@@ -8,11 +8,15 @@
 #define DSP_PI               3.14159265358979323846f
 
 // --- TUNING KNOBS ---
-#define VAD_START_THRESH     90U    // Minimum avg |sample| to trigger word capture
+#define VAD_START_THRESH     80U    // Minimum avg |sample| to trigger word capture
 #define VAD_END_THRESH       35U    // Minimum avg |sample| below which counts as silence
 #define VAD_MAX_NOISE_FLOOR  400U   // Hard cap so start_thresh never runs away
-#define VAD_SILENCE_FRAMES   7U     // ~224 ms of silence ends the word
+#define VAD_PRE_FRAMES       3U     // Keep frames before trigger
+#define VAD_POST_FRAMES      2U     // Keep frames after energy drops
+#define VAD_SILENCE_FRAMES   6U     // ~192 ms of silence ends the word
 #define MIN_WORD_FRAMES      4U     // Ignore brief clicks/taps (< 128 ms)
+
+#define VAD_PRE_RING_SIZE    (VAD_PRE_FRAMES + 1U)
 
 extern volatile bool dfsdm_half_ready;
 extern volatile bool dfsdm_full_ready;
@@ -25,7 +29,8 @@ static uint32_t last_energy_log_ms = 0;
 #endif
 
 static arm_rfft_fast_instance_f32 fft_inst;
-static float hann_win[DSP_FRAME_SIZE];
+static float window_fn[DSP_FRAME_SIZE];
+static float pre_buf[VAD_PRE_RING_SIZE][DSP_FRAME_SIZE];
 static float fft_in[DSP_FRAME_SIZE];
 static float fft_out[DSP_FRAME_SIZE];
 static float fft_mag[DSP_FRAME_SIZE / 2U];
@@ -52,9 +57,9 @@ void audio_dsp_init(void) {
     // init fft struct for fft
     arm_rfft_fast_init_f32(&fft_inst, DSP_FRAME_SIZE);
 
-    // initialization of hann_win array (bell curved, 0 at ends)
+    // Hamming window: non-zero edges (0.08 at ends, 1.0 at center) so edge consonants aren't zeroed out
     for (uint32_t i = 0; i < DSP_FRAME_SIZE; i++) {
-        hann_win[i] = 0.5f * (1.0f - cosf(2.0f * DSP_PI * (float)i / (float)(DSP_FRAME_SIZE - 1U)));
+        window_fn[i] = 0.55f - 0.45f * cosf(2.0f * DSP_PI * (float)i / (float)(DSP_FRAME_SIZE - 1U));
     }
 }
 
@@ -83,7 +88,7 @@ static uint32_t read_slice(float *pcm_float) {
         int32_t centered = raw - (dc_acc >> 10);    // adjusted value from microphone
 
         if (pcm_float != NULL) {
-            pcm_float[i] = (float)centered * hann_win[i]; // converts slice into bell shaped window
+            pcm_float[i] = (float)centered * window_fn[i];
         }
         energy_sum += (uint32_t)((centered < 0) ? -centered : centered);
     }
@@ -168,39 +173,62 @@ static void extract_bands(float out_bands[DSP_NUM_BANDS]) {
 }
 
 bool audio_capture_word(KeywordTemplate_t *out) {
-    memset(out, 0, sizeof(KeywordTemplate_t)); // reset out
-
     while (1) {
-        uint32_t energy = 0;
+        memset(out, 0, sizeof(KeywordTemplate_t)); // reset out
 
-        // Wait until voice crosses start threshold
+        uint32_t energy = 0;
+        uint32_t pre_idx = 0;
+        uint32_t pre_count = 0;
+
+        // Wait until voice crosses start threshold while keeping the last VAD_PRE_FRAMES slices
         // CPU in sleep mode: no fft, just microphone recording and DMA putting data into dfsdm_buf (memory)
-        while ((energy = read_slice(fft_in)) < vad_start_thresh()) {
-            noise_floor = (noise_floor * 15U + energy) / 16U;
+        while ((energy = read_slice(pre_buf[pre_idx])) < vad_start_thresh()) {
+            noise_floor = (noise_floor * 15U + energy) / 16U;   // calc noise_floor using past(15 frames) + curr(1 frame)
+
             if (noise_floor > VAD_MAX_NOISE_FLOOR) {
                 noise_floor = VAD_MAX_NOISE_FLOOR;
             }
+
+            pre_idx = (pre_idx + 1U) % VAD_PRE_RING_SIZE;   // get next pre index
+            if (pre_count < VAD_PRE_FRAMES) {
+                pre_count++;
+            }
+        }
+
+        // Extract the stored pre-trigger frames + the triggering frame in chronological order
+        uint32_t frames = 0;
+        uint32_t start_slot = (pre_idx + VAD_PRE_RING_SIZE - pre_count) % VAD_PRE_RING_SIZE;
+        for (uint32_t p = 0; p <= pre_count && frames < DSP_MAX_FRAMES; p++) {
+            uint32_t slot = (start_slot + p) % VAD_PRE_RING_SIZE;
+            memcpy(fft_in, pre_buf[slot], sizeof(fft_in));      // fft_in = pre_buf
+            extract_bands(out->bands[frames++]);
         }
 
         // Capture active frames until silence returns or max length reached
-        // enters here if mic hears sound above threshold
-        uint32_t frames = 0;
+        uint32_t active_frames = 1U;
         uint32_t silent = 0;
-        extract_bands(out->bands[frames++]);
 
         while (frames < DSP_MAX_FRAMES && silent < VAD_SILENCE_FRAMES) {
             energy = read_slice(fft_in);
             extract_bands(out->bands[frames++]);
-            silent = (energy < vad_end_thresh()) ? (silent + 1U) : 0U;
+            if (energy < vad_end_thresh()) {
+                silent++;
+            } else {
+                silent = 0U;
+                active_frames++;
+            }
         }
 
-        // Trim trailing silent frames
-        if (frames > silent) {
-            frames -= silent;
+        // Trim only trailing silence beyond VAD_POST_FRAMES
+        if (silent > VAD_POST_FRAMES) {
+            uint32_t trim = silent - VAD_POST_FRAMES;
+            if (frames > trim) {
+                frames -= trim;
+            }
         }
 
         // Too short (e.g., desk tap) -> ignore and keep waiting
-        if (frames >= MIN_WORD_FRAMES) {
+        if (active_frames >= MIN_WORD_FRAMES) {
             out->magic = DSP_TEMPLATE_MAGIC;
             out->num_frames = frames;
             return true;
