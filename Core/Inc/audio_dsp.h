@@ -6,12 +6,12 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-#define DSP_FRAME_SIZE     512U         // 32 ms at 16 kHz
-#define DSP_MAX_FRAMES     32U          // Up to ~1.0 second per word
-#define DSP_NUM_BANDS      12U          // 12 log-spaced frequency bands
+#define DSP_FRAME_SIZE     2048U        // 128 ms at 16 kHz
+#define DSP_MAX_FRAMES     8U           // Up to ~1.02 seconds per word
+#define DSP_NUM_BANDS      60U          // 60 log-spaced frequency bands
 #define DSP_TEMPLATE_MAGIC 0xA55A1234UL // unique validation code for flash memory
 
-// Ready-to-use compressed keyword: 8 + 1536 = 1,544 bytes
+// Ready-to-use compressed keyword: 8 + 1920 = 1,928 bytes (fits in 2 KB Flash page)
 typedef struct __attribute__((aligned(8))) {
     uint32_t magic;                                 // valid bit (unique)
     uint32_t num_frames;                            // number of frames

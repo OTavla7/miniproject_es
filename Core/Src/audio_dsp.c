@@ -5,13 +5,13 @@
 #include <stdio.h>
 
 #define LOOP_AROUND_SIZE     (DSP_FRAME_SIZE * 2U)
-#define DSP_PI             3.14159265358979323846f
+#define DSP_PI               3.14159265358979323846f
 
 // --- TUNING KNOBS ---
 #define VAD_START_THRESH   90U    // Avg |sample| to trigger word capture
 #define VAD_END_THRESH     35U    // Avg |sample| below which counts as silence
-#define VAD_SILENCE_FRAMES 7U     // ~224 ms of silence ends the word
-#define MIN_WORD_FRAMES    4U     // Ignore brief clicks/taps (< 128 ms)
+#define VAD_SILENCE_FRAMES 2U     // ~256 ms of silence ends the word (2 * 128 ms)
+#define MIN_WORD_FRAMES    1U     // Ignore brief clicks/taps (< 128 ms)
 
 extern volatile bool dfsdm_half_ready;
 extern volatile bool dfsdm_full_ready;
@@ -28,9 +28,15 @@ static float fft_in[DSP_FRAME_SIZE];
 static float fft_out[DSP_FRAME_SIZE];
 static float fft_mag[DSP_FRAME_SIZE / 2U];
 
-// 12 log-spaced FFT bin edges covering ~250 Hz to ~7900 Hz (bin = 31.25 Hz)
+// 60 log-spaced FFT bin edges covering ~250 Hz to ~7992 Hz (bin = 7.8125 Hz)
 static const uint16_t band_edges[DSP_NUM_BANDS + 1] = {
-    8, 11, 15, 20, 27, 36, 48, 64, 85, 114, 152, 203, 255
+    32,  34,  36,  38,  40,  43,  45,  48,  51,  54,
+    57,  60,  64,  68,  72,  76,  81,  85,  90,  96,
+    102, 108, 114, 121, 128, 136, 144, 152, 161, 171,
+    181, 192, 203, 215, 228, 242, 256, 271, 287, 304,
+    322, 342, 362, 383, 406, 430, 456, 483, 512, 542,
+    574, 608, 645, 683, 724, 767, 812, 860, 912, 966,
+    1023
 };
 
 
@@ -44,7 +50,7 @@ void audio_dsp_init(void) {
     }
 }
 
-// Wait for one 512-sample DMA slice, remove DC offset, return average amplitude
+// Wait for one 2048-sample DMA slice, remove DC offset, return average amplitude
 static uint32_t read_slice(float *pcm_float) {
     uint32_t start = 0;
 
@@ -81,7 +87,7 @@ static uint32_t read_slice(float *pcm_float) {
     }
     # endif
 
-    run_mode_timer_update();    // check sysTick/timer every 32ms
+    run_mode_timer_update();    // check sysTick/timer every 128ms
 
     return energy_sum / DSP_FRAME_SIZE;
 }
@@ -100,7 +106,7 @@ bool audio_mic_start(void) {
         return false;
     }
 
-    // Discard first 4 slices (~128 ms) so mic startup pop & DC tracker settle
+    // Discard first 2 slices (~256 ms) so mic startup pop & DC tracker settle
     for (uint32_t i = 0; i < 4U; i++) {
         read_slice(NULL);
     }
@@ -113,7 +119,7 @@ void audio_mic_stop(void) {
     HAL_DFSDM_FilterRegularStop_DMA(&hdfsdm1_filter0);
 }
 
-// Compute 12 volume-normalized log-energy bands via CMSIS-DSP
+// Compute 60 volume-normalized log-energy bands via CMSIS-DSP
 static void extract_bands(float out_bands[DSP_NUM_BANDS]) {
     // do fft on fft_in to get frequencies/magnitude into fft_out
     // fft_in is rubish afterwards
@@ -124,7 +130,6 @@ static void extract_bands(float out_bands[DSP_NUM_BANDS]) {
     // compute magnitude in-place (lab)
     arm_cmplx_mag_f32(fft_out, fft_mag, DSP_FRAME_SIZE / 2U);
 
-    // loops: DSP_NUM_BANDS * sizeof(fft_mag) = 12 * 256
     float mean = 0.0f;
     for (uint32_t b = 0; b < DSP_NUM_BANDS; b++) {
         float sum = 0.0f;

@@ -9,7 +9,7 @@
 #include <stdbool.h>
 #include <string.h>
 
-#define DTW_MATCH_THRESH 3.0f   // Tune after observing printed scores
+#define DTW_MATCH_THRESH 24.0f   // Tune after observing printed scores
 #define CMD_BUF_MAX      16U
 
 static const char *cmd_buf[CMD_BUF_MAX];
