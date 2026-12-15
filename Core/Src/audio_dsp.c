@@ -185,31 +185,54 @@ bool audio_capture_word(KeywordTemplate_t *out) {
 }
 
 
-// DTW algorithm
-// find cheapest path from (0,0) to (a->num_frames, b->num_frames)
-// single frames can be stretched if needed
+// // DTW algorithm
+// // find cheapest path from (0,0) to (a->num_frames, b->num_frames)
+// // single frames can be stretched if needed
+// float audio_compare_templates(const KeywordTemplate_t *a, const KeywordTemplate_t *b) {
+//     float prev[DSP_MAX_FRAMES + 1];
+//     float curr[DSP_MAX_FRAMES + 1];
+
+//     for (uint32_t j = 0; j <= b->num_frames; j++) prev[j] = 1e9f;
+//     prev[0] = 0.0f;
+
+//     for (uint32_t i = 1; i <= a->num_frames; i++) {
+//         curr[0] = 1e9f;
+//         for (uint32_t j = 1; j <= b->num_frames; j++) {
+//             float dist = 0.0f;
+//             for (uint32_t k = 0; k < DSP_NUM_BANDS; k++) {
+//                 dist += fabsf(a->bands[i - 1][k] - b->bands[j - 1][k]);     // absolute value of a - b (difference); faster than conditional branch since ARM CM4F has VABS.F32 instruction
+//             }
+//             float best = prev[j];
+//             if (curr[j - 1] < best) best = curr[j - 1];
+//             if (prev[j - 1] < best) best = prev[j - 1];
+//             curr[j] = dist + best;
+//         }
+//         memcpy(prev, curr, sizeof(prev));   // prev = curr; fast since sizeof(prev) = 64bit: LDRD instruction used (1 cycle) (-O3 compiler)
+//     }
+
+//     float total_frams = (a->num_frames + b->num_frames);
+//     return prev[b->num_frames] / total_frams;   // calc avg abs diff over all frames: avg cost of path
+// }
+
+
+// Mean Squared Error (MSE) comparison
+// Compares frames 1-to-1 up to the longer template (missing trailing frames treated as 0.0f)
 float audio_compare_templates(const KeywordTemplate_t *a, const KeywordTemplate_t *b) {
-    float prev[DSP_MAX_FRAMES + 1];
-    float curr[DSP_MAX_FRAMES + 1];
-
-    for (uint32_t j = 0; j <= b->num_frames; j++) prev[j] = 1e9f;
-    prev[0] = 0.0f;
-
-    for (uint32_t i = 1; i <= a->num_frames; i++) {
-        curr[0] = 1e9f;
-        for (uint32_t j = 1; j <= b->num_frames; j++) {
-            float dist = 0.0f;
-            for (uint32_t k = 0; k < DSP_NUM_BANDS; k++) {
-                dist += fabsf(a->bands[i - 1][k] - b->bands[j - 1][k]);     // absolute value of a - b (difference); faster than conditional branch since ARM CM4F has VABS.F32 instruction
-            }
-            float best = prev[j];
-            if (curr[j - 1] < best) best = curr[j - 1];
-            if (prev[j - 1] < best) best = prev[j - 1];
-            curr[j] = dist + best;
-        }
-        memcpy(prev, curr, sizeof(prev));   // prev = curr; fast since sizeof(prev) = 64bit: LDRD instruction used (1 cycle) (-O3 compiler)
+    uint32_t max_frames = (a->num_frames > b->num_frames) ? a->num_frames : b->num_frames;
+    if (max_frames == 0U) {
+        return 1e9f;
     }
 
-    float total_frams = (a->num_frames + b->num_frames);
-    return prev[b->num_frames] / total_frams;   // calc avg abs diff over all frames: avg cost of path
+    float sq_err_sum = 0.0f;
+
+    for (uint32_t i = 0; i < max_frames; i++) {
+        for (uint32_t k = 0; k < DSP_NUM_BANDS; k++) {
+            float va = (i < a->num_frames) ? a->bands[i][k] : 0.0f;
+            float vb = (i < b->num_frames) ? b->bands[i][k] : 0.0f;
+            float diff = va - vb;
+            sq_err_sum += diff * diff;
+        }
+    }
+
+    return sq_err_sum / (float)(max_frames * DSP_NUM_BANDS);
 }
