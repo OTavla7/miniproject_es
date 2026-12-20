@@ -12,12 +12,12 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-// #include "self_test.h"
-// #include "test_mics.h"
-#include "configuration_handler.h"
-#include "run_mode.h"
+// #include "configuration_handler.h"
+// #include "run_mode.h"
 #include "arm_math.h"
-#include "profiling.h"
+// #include "profiling.h"
+#include "task.h"
+
 
 /* USER CODE END Includes */
 
@@ -102,8 +102,10 @@ int main(void)
   MX_USART2_UART_Init();
   MX_DFSDM1_Init();
 
+#if PROFILING
   profiling_print_clock();
-  
+#endif
+
   /* USER CODE BEGIN 2 */
 
   audio_dsp_init();

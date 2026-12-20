@@ -67,11 +67,12 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Core/Src/test_mics.c
     # Core/Src/ei_wrapper.cpp    
-    Core/Src/barchart.c
-    Core/Src/configuration_handler.c
-    Core/Src/run_mode.c
-    Core/Src/audio_dsp.c
-    Core/Src/profiling.c
+    # Core/Src/barchart.c
+    # Core/Src/configuration_handler.c
+    # Core/Src/run_mode.c
+    # Core/Src/audio_dsp.c
+    # Core/Src/profiling.c
+    Core/Src/task.c
 
     # libs
     # Drivers/CMSIS/DSP/Source/TransformFunctions/arm_rfft_fast_f32.c
