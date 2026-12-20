@@ -1,8 +1,7 @@
 /* USER CODE BEGIN Header */
 /**
  * @file main.h
- * @brief PBLShield Selftest: Hardware interfacing.
- * @author Philipp Schilk 2023
+ * @author Orestis Tavlaridis 2026
  */
 /* USER CODE END Header */
 
@@ -10,7 +9,7 @@
 #ifndef __MAIN_H
 #define __MAIN_H
 #define DEBUG_MODE 0
-#define PROFILING 0
+#define PROFILING 1
 
 #ifdef __cplusplus
 extern "C" {

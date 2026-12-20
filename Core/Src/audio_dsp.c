@@ -9,7 +9,7 @@
 #define DSP_PI               3.14159265358979323846f
 
 // --- TUNING KNOBS ---
-#define VAD_START_THRESH   90U    // Avg |sample| to trigger word capture
+#define VAD_START_THRESH   120U    // Avg |sample| to trigger word capture
 #define VAD_END_THRESH     35U    // Avg |sample| below which counts as silence
 #define VAD_SILENCE_FRAMES 2U     // ~256 ms of silence ends the word (2 * 128 ms)
 #define MIN_WORD_FRAMES    1U     // Ignore brief clicks/taps (< 128 ms)

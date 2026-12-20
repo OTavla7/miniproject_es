@@ -10,7 +10,7 @@
 #include <stdbool.h>
 #include <string.h>
 
-#define DTW_MATCH_THRESH 15.0f   // Tune after observing printed scores
+#define DTW_MATCH_THRESH 17.5f   // Tune after observing printed scores
 #define CMD_BUF_MAX      16U
 
 static const char *cmd_buf[CMD_BUF_MAX];
@@ -31,7 +31,7 @@ static bool is_digit_word(const char *word) {
 }
 
 static bool is_command(const char *word) {
-    return (!strcmp(word, "start") || !strcmp(word, "stop") || !strcmp(word, "reset"));
+    return (!strcmp(word, "begin") || !strcmp(word, "stop") || !strcmp(word, "reset"));
 }
 
 static bool is_word(const char *word) {
@@ -104,7 +104,7 @@ static void handle_matched_word(const char *word) {
         } else {
             printf("[BUFFER] Full!\r\n");
         }
-    } else if (!strcmp(word, "start")) {
+    } else if (!strcmp(word, "begin")) {
         if (cmd_buf_len > 0U) {     // fetch buffer and start buffer (new cycle)
             uint32_t sec = parse_buffer_ms();
             cmd_buf_len = 0;
@@ -161,7 +161,7 @@ void run_mode_start(void) {
             # if DEBUG_MODE
             printf("Run Mode: Loaded '%s' from Flash (%lu frames).\r\n", cfg_keyword_names[i], (unsigned long)saved->num_frames);
             # else
-            printf("['%s'], ", cfg_keyword_names[i]);
+            // printf("['%s'], ", cfg_keyword_names[i]);
             # endif
             loaded_count++;
         }
@@ -174,7 +174,7 @@ void run_mode_start(void) {
     }
 
 
-    printf("Run Mode: Listening (%u/%d keywords loaded)...\r\n", loaded_count, CFG_NUM_KEYWORDS);
+    // printf("Run Mode: Listening (%u/%d keywords loaded)...\r\n", loaded_count, CFG_NUM_KEYWORDS);
 
     // start microphone
     if (!audio_mic_start()) {
@@ -196,20 +196,18 @@ void run_mode_start(void) {
         float best_score = 1e9f;
         int32_t best_idx = -1;
 
-        printf("Word (%lu frames) ->", (unsigned long)live.num_frames);
+        // printf("Word (%lu frames) ->", (unsigned long)live.num_frames);
         for (uint32_t i = 0; i < CFG_NUM_KEYWORDS; i++) {
             const KeywordTemplate_t *saved = configuration_get_template(i);
             if (saved == NULL) {
                 continue;
             }
-#if PROFILING
-            printf("Num frames: live=%lu, saved=%lu \n", (unsigned long)live.num_frames, (unsigned long)saved->num_frames);
-#endif
+            // printf("Num frames: live=%lu, saved=%lu \n", (unsigned long)live.num_frames, (unsigned long)saved->num_frames);
 
-            float score = audio_compare_templates_dtw(&live, saved);
-            // float score = audio_compare_templates_mse(&live, saved);
+            // float score = audio_compare_templates_dtw(&live, saved);
+            float score = audio_compare_templates_mse(&live, saved);
 
-            printf(" %s: %.2f |", cfg_keyword_names[i], score);
+            // printf(" %s: %.2f |", cfg_keyword_names[i], score);
             if (score < best_score) {
                 best_score = score;
                 best_idx = (int32_t)i;
@@ -228,6 +226,9 @@ void run_mode_start(void) {
         total_cycles = profiling_stop(total_cycles);
         profiling_print_result("active_cycles", active_cycles);
         profiling_print_result("total_cycles", total_cycles);
+        float energy = profiling_print_energy(active_cycles, 0);
+        energy += profiling_print_energy(total_cycles - active_cycles, 1);
+        printf("[PROFILE] Total energy %f mJ\r\n", energy);
         break;
 #endif
     }

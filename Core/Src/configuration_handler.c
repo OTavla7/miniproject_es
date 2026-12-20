@@ -6,7 +6,7 @@
 //     "0","1",
 // };
 const char * const cfg_keyword_names[CFG_NUM_KEYWORDS] = {
-    "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "second", "minute", "hour", "start", "stop", "reset",
+    "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "second", "minute", "hour", "begin", "stop", "reset",
 };
 
 static bool is_btn_pressed(GPIO_TypeDef *port, uint16_t pin) {
