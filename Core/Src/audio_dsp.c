@@ -1,4 +1,5 @@
 #include "audio_dsp.h"
+#include "profiling.h"
 #include "arm_math.h"
 #include <math.h>
 #include <string.h>
@@ -12,6 +13,11 @@
 #define VAD_END_THRESH     35U    // Avg |sample| below which counts as silence
 #define VAD_SILENCE_FRAMES 2U     // ~256 ms of silence ends the word (2 * 128 ms)
 #define MIN_WORD_FRAMES    1U     // Ignore brief clicks/taps (< 128 ms)
+
+
+#if PROFILING
+extern uint32_t t0, active_cycles;
+#endif
 
 extern volatile bool dfsdm_half_ready;
 extern volatile bool dfsdm_full_ready;
@@ -54,6 +60,10 @@ void audio_dsp_init(void) {
 static uint32_t read_slice(float *pcm_float) {
     uint32_t start = 0;
 
+#if PROFILING
+    active_cycles += profiling_stop(t0);
+#endif
+
     while (1) {
         if (dfsdm_half_ready) {
             dfsdm_half_ready = false;
@@ -68,6 +78,10 @@ static uint32_t read_slice(float *pcm_float) {
         __WFI();
     }
 
+#if PROFILING
+    t0 = profiling_start();
+#endif
+
     uint32_t energy_sum = 0;
     for (uint32_t i = 0; i < DSP_FRAME_SIZE; i++) {
         int32_t raw = dfsdm_buf[start + i] >> 8;    // discard channel index 8 bits
@@ -79,6 +93,7 @@ static uint32_t read_slice(float *pcm_float) {
         }
         energy_sum += (uint32_t)((centered < 0) ? -centered : centered);
     }
+
 
     # if DEBUG_MODE
     if (HAL_GetTick() - last_energy_log_ms >= 200U) {
@@ -107,7 +122,7 @@ bool audio_mic_start(void) {
     }
 
     // Discard first 2 slices (~256 ms) so mic startup pop & DC tracker settle
-    for (uint32_t i = 0; i < 4U; i++) {
+    for (uint32_t i = 0; i < 2U; i++) {
         read_slice(NULL);
     }
 
@@ -157,6 +172,7 @@ bool audio_capture_word(KeywordTemplate_t *out) {
         // Wait until voice crosses start threshold 
         // CPU in sleep mode: no fft, just microphone recording and DMA putting data into dfsdm_buf (memory)
         while ((energy = read_slice(fft_in)) < VAD_START_THRESH){}
+        // energy = read_slice(fft_in);
 
         // Capture active frames until silence returns or max length reached
         // enteres here if mic hear sound above threshold
@@ -185,39 +201,39 @@ bool audio_capture_word(KeywordTemplate_t *out) {
 }
 
 
-// // DTW algorithm
-// // find cheapest path from (0,0) to (a->num_frames, b->num_frames)
-// // single frames can be stretched if needed
-// float audio_compare_templates(const KeywordTemplate_t *a, const KeywordTemplate_t *b) {
-//     float prev[DSP_MAX_FRAMES + 1];
-//     float curr[DSP_MAX_FRAMES + 1];
+// DTW algorithm
+// find cheapest path from (0,0) to (a->num_frames, b->num_frames)
+// single frames can be stretched if needed
+float audio_compare_templates_dtw(const KeywordTemplate_t *a, const KeywordTemplate_t *b) {
+    float prev[DSP_MAX_FRAMES + 1];
+    float curr[DSP_MAX_FRAMES + 1];
 
-//     for (uint32_t j = 0; j <= b->num_frames; j++) prev[j] = 1e9f;
-//     prev[0] = 0.0f;
+    for (uint32_t j = 0; j <= b->num_frames; j++) prev[j] = 1e9f;
+    prev[0] = 0.0f;
 
-//     for (uint32_t i = 1; i <= a->num_frames; i++) {
-//         curr[0] = 1e9f;
-//         for (uint32_t j = 1; j <= b->num_frames; j++) {
-//             float dist = 0.0f;
-//             for (uint32_t k = 0; k < DSP_NUM_BANDS; k++) {
-//                 dist += fabsf(a->bands[i - 1][k] - b->bands[j - 1][k]);     // absolute value of a - b (difference); faster than conditional branch since ARM CM4F has VABS.F32 instruction
-//             }
-//             float best = prev[j];
-//             if (curr[j - 1] < best) best = curr[j - 1];
-//             if (prev[j - 1] < best) best = prev[j - 1];
-//             curr[j] = dist + best;
-//         }
-//         memcpy(prev, curr, sizeof(prev));   // prev = curr; fast since sizeof(prev) = 64bit: LDRD instruction used (1 cycle) (-O3 compiler)
-//     }
+    for (uint32_t i = 1; i <= a->num_frames; i++) {
+        curr[0] = 1e9f;
+        for (uint32_t j = 1; j <= b->num_frames; j++) {
+            float dist = 0.0f;
+            for (uint32_t k = 0; k < DSP_NUM_BANDS; k++) {
+                dist += fabsf(a->bands[i - 1][k] - b->bands[j - 1][k]);     // absolute value of a - b (difference); faster than conditional branch since ARM CM4F has VABS.F32 instruction
+            }
+            float best = prev[j];
+            if (curr[j - 1] < best) best = curr[j - 1];
+            if (prev[j - 1] < best) best = prev[j - 1];
+            curr[j] = dist + best;
+        }
+        memcpy(prev, curr, sizeof(prev));   // prev = curr; fast since sizeof(prev) = 64bit: LDRD instruction used (1 cycle) (-O3 compiler)
+    }
 
-//     float total_frams = (a->num_frames + b->num_frames);
-//     return prev[b->num_frames] / total_frams;   // calc avg abs diff over all frames: avg cost of path
-// }
+    float total_frams = (a->num_frames + b->num_frames);
+    return prev[b->num_frames] / total_frams;   // calc avg abs diff over all frames: avg cost of path
+}
 
 
 // Mean Squared Error (MSE) comparison
 // Compares frames 1-to-1 up to the longer template (missing trailing frames treated as 0.0f)
-float audio_compare_templates(const KeywordTemplate_t *a, const KeywordTemplate_t *b) {
+float audio_compare_templates_mse(const KeywordTemplate_t *a, const KeywordTemplate_t *b) {
     uint32_t max_frames = (a->num_frames > b->num_frames) ? a->num_frames : b->num_frames;
     if (max_frames == 0U) {
         return 1e9f;

@@ -10,6 +10,7 @@
 #ifndef __MAIN_H
 #define __MAIN_H
 #define DEBUG_MODE 0
+#define PROFILING 0
 
 #ifdef __cplusplus
 extern "C" {

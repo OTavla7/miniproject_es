@@ -28,5 +28,6 @@ bool  audio_capture_word(KeywordTemplate_t *out);
 
 // Returns normalized DTW distance between two templates (lower = closer match).
 float audio_compare_templates(const KeywordTemplate_t *a, const KeywordTemplate_t *b);
+float audio_compare_templates2(const KeywordTemplate_t *a, const KeywordTemplate_t *b);
 
 #endif // AUDIO_DSP_H

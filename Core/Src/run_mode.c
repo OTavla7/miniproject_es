@@ -2,6 +2,7 @@
 #include "run_mode.h"
 #include "configuration_handler.h"
 #include "audio_dsp.h"
+#include "profiling.h"
 
 #include <stdio.h>
 #include <stdint.h>
@@ -9,7 +10,7 @@
 #include <stdbool.h>
 #include <string.h>
 
-#define DTW_MATCH_THRESH 24.0f   // Tune after observing printed scores
+#define DTW_MATCH_THRESH 15.0f   // Tune after observing printed scores
 #define CMD_BUF_MAX      16U
 
 static const char *cmd_buf[CMD_BUF_MAX];
@@ -19,6 +20,10 @@ static bool timer_running = false;
 static uint32_t timer_remaining_ms = 0;
 static uint32_t timer_last_tick_ms = 0;
 static uint32_t timer_last_printed_sec = 0;
+
+#if PROFILING
+extern uint32_t t0;
+#endif
 
 
 static bool is_digit_word(const char *word) {
@@ -181,6 +186,12 @@ void run_mode_start(void) {
 
     // start capturing and matching
     KeywordTemplate_t live;
+
+#if PROFILING
+    profiling_init();
+    t0 = profiling_start();
+    uint32_t total_cycles = t0;
+#endif
     while (audio_capture_word(&live)) {
         float best_score = 1e9f;
         int32_t best_idx = -1;
@@ -191,7 +202,13 @@ void run_mode_start(void) {
             if (saved == NULL) {
                 continue;
             }
-            float score = audio_compare_templates(&live, saved);
+#if PROFILING
+            printf("Num frames: live=%lu, saved=%lu \n", (unsigned long)live.num_frames, (unsigned long)saved->num_frames);
+#endif
+
+            float score = audio_compare_templates_dtw(&live, saved);
+            // float score = audio_compare_templates_mse(&live, saved);
+
             printf(" %s: %.2f |", cfg_keyword_names[i], score);
             if (score < best_score) {
                 best_score = score;
@@ -206,6 +223,13 @@ void run_mode_start(void) {
         } else {
             printf(" ==> NO MATCH\r\n");
         }
+#if PROFILING
+        active_cycles += profiling_stop(t0);
+        total_cycles = profiling_stop(total_cycles);
+        profiling_print_result("active_cycles", active_cycles);
+        profiling_print_result("total_cycles", total_cycles);
+        break;
+#endif
     }
 
     audio_mic_stop();

@@ -71,6 +71,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Core/Src/configuration_handler.c
     Core/Src/run_mode.c
     Core/Src/audio_dsp.c
+    Core/Src/profiling.c
 
     # libs
     # Drivers/CMSIS/DSP/Source/TransformFunctions/arm_rfft_fast_f32.c

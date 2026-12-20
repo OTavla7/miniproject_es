@@ -17,6 +17,7 @@
 #include "configuration_handler.h"
 #include "run_mode.h"
 #include "arm_math.h"
+#include "profiling.h"
 
 /* USER CODE END Includes */
 
@@ -100,6 +101,9 @@ int main(void)
   MX_DMA_Init();
   MX_USART2_UART_Init();
   MX_DFSDM1_Init();
+
+  profiling_print_clock();
+  
   /* USER CODE BEGIN 2 */
 
   audio_dsp_init();
@@ -109,6 +113,7 @@ int main(void)
   }
 
   // run_mode_print_saved_audio();
+  run_mode_start();
 
   /* USER CODE END 2 */
 
@@ -118,7 +123,6 @@ int main(void)
     // run_self_test();
     // test_mics();
     // run_mode_listen_for_keyword();
-    run_mode_start();
     // printf("hllo");
 
     /* USER CODE END WHILE */
