@@ -202,12 +202,17 @@ void run_mode_start(void) {
             if (saved == NULL) {
                 continue;
             }
+#if DEBUG_MODE
             // printf("Num frames: live=%lu, saved=%lu \n", (unsigned long)live.num_frames, (unsigned long)saved->num_frames);
+#endif
 
-            // float score = audio_compare_templates_dtw(&live, saved);
-            float score = audio_compare_templates_mse(&live, saved);
+            float score = audio_compare_templates_dtw(&live, saved);
+            // float score = audio_compare_templates_mse(&live, saved);
 
-            // printf(" %s: %.2f |", cfg_keyword_names[i], score);
+
+#if DEBUG_MODE
+            printf(" %s: %.2f |", cfg_keyword_names[i], score);
+#endif
             if (score < best_score) {
                 best_score = score;
                 best_idx = (int32_t)i;

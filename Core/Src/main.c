@@ -12,11 +12,11 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-// #include "configuration_handler.h"
-// #include "run_mode.h"
+#include "configuration_handler.h"
+#include "run_mode.h"
 #include "arm_math.h"
-// #include "profiling.h"
-#include "task.h"
+#include "profiling.h"
+// #include "task.h"
 
 
 /* USER CODE END Includes */
@@ -121,7 +121,7 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  while (1) {
+  // while (1) {
     // run_self_test();
     // test_mics();
     // run_mode_listen_for_keyword();
@@ -130,7 +130,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-  }
+  // }
   /* USER CODE END 3 */
 }
 
